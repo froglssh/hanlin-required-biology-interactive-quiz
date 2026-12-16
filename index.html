@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基礎生物｜互動式題目專區（全 70 題）</title>
+<style>
+  :root {
+    --bg: #f4f2ea;
+    --surface: #ffffff;
+    --surface-2: #edeae0;
+    --ink: #1f2a24;
+    --ink-2: #526158;
+    --accent: #1e523e;
+    --accent-soft: #dff0e8;
+    --border: #d9d3c3;
+    --done: #2d7a53;
+    --shadow: 0 2px 10px rgba(24, 38, 30, 0.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #12211b;
+    --surface: #192b24;
+    --surface-2: #21372e;
+    --ink: #ecf1ec;
+    --ink-2: #a8bab0;
+    --accent: #6ec49c;
+    --accent-soft: #1e4234;
+    --border: #2c473b;
+    --done: #56c28c;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* 側邊欄 */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .side-head {
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .side-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .side-title {
+    margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3;
+  }
+  .progress-wrap {
+    margin-top: 10px;
+  }
+  .progress-row {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--ink-2); margin-bottom: 5px; font-weight: 600;
+  }
+  .progress-bar {
+    height: 8px; background: var(--surface-2);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: var(--done);
+    transition: width .25s ease;
+  }
+  .side-nav {
+    flex: 1; overflow-y: auto; padding: 10px 10px 20px;
+  }
+  .grp-title {
+    font-size: 11.5px; font-weight: 700; color: var(--ink-2);
+    padding: 10px 10px 4px; letter-spacing: .03em;
+  }
+  .ch-btn {
+    width: 100%; text-align: left; border: 1px solid transparent;
+    background: transparent; color: var(--ink);
+    padding: 9px 11px; border-radius: 10px;
+    cursor: pointer; display: flex; align-items: center; gap: 9px;
+    margin-bottom: 3px; transition: background .15s, border-color .15s;
+    font-family: inherit;
+  }
+  .ch-btn:hover { background: var(--surface-2); }
+  .ch-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .ch-tag {
+    font-size: 12px; font-weight: 800;
+    padding: 3px 7px; border-radius: 6px;
+    background: var(--surface-2); color: var(--ink);
+    min-width: 54px; text-align: center; flex-shrink: 0;
+  }
+  .ch-btn.active .ch-tag {
+    background: var(--accent); color: #fff;
+  }
+  :root[data-theme="dark"] .ch-btn.active .ch-tag {
+    color: #0e241b;
+  }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-name {
+    font-size: 14px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ch-sub {
+    font-size: 11.5px; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+  .ch-cnt {
+    font-size: 12px; font-weight: 700; color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .ch-cnt.done { color: var(--done); }
+
+  /* 右側主工作區 */
+  .main {
+    display: flex; flex-direction: column; height: 100vh; min-width: 0;
+  }
+  .toolbar {
+    height: 54px; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-shrink: 0;
+  }
+  .tb-left {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .menu-btn {
+    display: none; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 14px; cursor: pointer;
+  }
+  .cur-title {
+    font-size: 16px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cur-badge {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tb-right {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .tool-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--ink); border-radius: 8px; padding: 6px 10px;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .tool-btn:hover:not(:disabled) { background: var(--surface-2); }
+  .tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .tool-btn.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  :root[data-theme="dark"] .tool-btn.active { color: #0e241b; }
+  .frame-wrap {
+    flex: 1; position: relative; min-height: 0;
+  }
+  iframe#quiz-frame {
+    width: 100%; height: 100%; border: 0; display: block; background: var(--bg);
+  }
+  .backdrop { display: none; }
+
+  @media (max-width: 920px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 290px; z-index: 60;
+      transform: translateX(-100%); transition: transform .22s ease;
+      box-shadow: var(--shadow);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .backdrop.open {
+      display: block; position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.42);
+    }
+    .menu-btn { display: inline-flex; align-items: center; }
+    .cur-sub-hide { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="章節導覽">
+    <div class="side-head">
+      <div class="side-badge">翰林基礎生物（全）</div>
+      <h1 class="side-title">互動式題目專區</h1>
+      <div class="progress-wrap">
+        <div class="progress-row">
+          <span>總完成進度</span>
+          <span id="total-progress-text">0 / 70 題</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="total-progress-fill"></div></div>
+      </div>
+    </div>
+    <nav class="side-nav" id="side-nav"></nav>
+  </aside>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="tb-left">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="開啟章節選單">☰ 章節</button>
+        <span class="cur-title" id="cur-title">1-1 細胞發現之旅</span>
+        <span class="cur-badge" id="cur-badge">共 3 題</span>
+      </div>
+      <div class="tb-right">
+        <button class="tool-btn" id="prev-ch" type="button">← 上一章</button>
+        <button class="tool-btn" id="next-ch" type="button">下一章 →</button>
+        <button class="tool-btn" id="font-btn" type="button" title="切換文字大小">字級：標準</button>
+        <button class="tool-btn" id="theme-btn" type="button" title="切換深淺色">☾ 深色</button>
+      </div>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="quiz-frame" title="互動式題目作答區"></iframe>
+    </div>
+  </main>
+</div>
+
+<script>
+const CHAPTERS = [
+  {
+    "id": "1-1",
+    "group": "第一章 細胞的構造與功能",
+    "title": "細胞發現之旅",
+    "sub": "顯微鏡發展、科學家時間軸、科學方法",
+    "total": 3
+  },
+  {
+    "id": "1-2",
+    "group": "第一章 細胞的構造與功能",
+    "title": "細胞構造探險站",
+    "sub": "脂雙層、細胞膜、胞器、細胞核與比較",
+    "total": 7
+  },
+  {
+    "id": "1-3",
+    "group": "第一章 細胞的構造與功能",
+    "title": "能量轉換站",
+    "sub": "ATP、光合作用、呼吸與發酵、物質能量流",
+    "total": 8
+  },
+  {
+    "id": "1-4",
+    "group": "第一章 細胞的構造與功能",
+    "title": "染色體排排站",
+    "sub": "有絲分裂、二分體、細胞質分裂、配子形成",
+    "total": 4
+  },
+  {
+    "id": "活動1-1",
+    "group": "第一章 細胞的構造與功能",
+    "title": "玻片標本工作坊",
+    "sub": "製片法、表皮與保衛細胞、染色、血液抹片",
+    "total": 4
+  },
+  {
+    "id": "活動1-2",
+    "group": "第一章 細胞的構造與功能",
+    "title": "顯微測量站",
+    "sub": "測微器比較、倍率與視野、換算步驟",
+    "total": 3
+  },
+  {
+    "id": "活動1-3",
+    "group": "第一章 細胞的構造與功能",
+    "title": "有絲分裂觀察站",
+    "sub": "觀察步驟、課本圖貼標籤、分裂順序",
+    "total": 3
+  },
+  {
+    "id": "2-1",
+    "group": "第二章 生殖與遺傳",
+    "title": "遺傳機率站",
+    "sub": "棋盤方格、16 顆種子入格、遺傳模式",
+    "total": 3
+  },
+  {
+    "id": "2-2",
+    "group": "第二章 生殖與遺傳",
+    "title": "染色體偵探社",
+    "sub": "遺傳法則、配子排排站、果蠅與譜系圖",
+    "total": 5
+  },
+  {
+    "id": "2-3",
+    "group": "第二章 生殖與遺傳",
+    "title": "遺傳物質工作坊",
+    "sub": "DNA 組裝、複製、轉錄、轉譯與環境影響",
+    "total": 8
+  },
+  {
+    "id": "2-4",
+    "group": "第二章 生殖與遺傳",
+    "title": "基因轉殖實驗室",
+    "sub": "限制酶與連接酶、重組 DNA、動植物轉殖",
+    "total": 3
+  },
+  {
+    "id": "活動2-1",
+    "group": "第二章 生殖與遺傳",
+    "title": "DNA萃取實驗室",
+    "sub": "材料作用、步驟圖、試管分層、再純化",
+    "total": 4
+  },
+  {
+    "id": "3-1",
+    "group": "第三章 演化與生物多樣性",
+    "title": "演化觀念對決",
+    "sub": "長頸鹿故事線、拉馬克與達爾文比較",
+    "total": 3
+  },
+  {
+    "id": "3-2",
+    "group": "第三章 演化與生物多樣性",
+    "title": "生命樹探險隊",
+    "sub": "蝸牛檢索表、演化樹、演化證據、地質年代",
+    "total": 7
+  },
+  {
+    "id": "活動3-1",
+    "group": "第三章 演化與生物多樣性",
+    "title": "天擇模擬場",
+    "sub": "25 年樺尺蠖樣本、圍棋模擬角色對應",
+    "total": 2
+  },
+  {
+    "id": "活動3-2",
+    "group": "第三章 演化與生物多樣性",
+    "title": "病毒偵查站",
+    "sub": "新冠病毒構造、病毒比較、生命現象",
+    "total": 3
+  }
+];
+const STORAGE_KEY = 'bio.interactive.portal.v1';
+
+let state = {
+  activeId: '1-1',
+  theme: 'light',
+  fontScale: 'normal', // normal | large | xlarge
+  progress: {} // { chId: { solved, total } }
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && typeof saved === 'object') {
+    if (saved.activeId && CHAPTERS.some(c => c.id === saved.activeId)) state.activeId = saved.activeId;
+    if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
+    if (['normal', 'large', 'xlarge'].includes(saved.fontScale)) state.fontScale = saved.fontScale;
+    if (saved.progress && typeof saved.progress === 'object') state.progress = saved.progress;
+  }
+} catch (e) {}
+
+// 支援 URL ?ch=1-2 直接指定章節
+const urlCh = new URLSearchParams(location.search).get('ch');
+if (urlCh && CHAPTERS.some(c => c.id === urlCh)) {
+  state.activeId = urlCh;
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const frame = document.getElementById('quiz-frame');
+const sideNav = document.getElementById('side-nav');
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+
+function renderNav() {
+  const groups = [];
+  CHAPTERS.forEach(c => {
+    let g = groups.find(x => x.name === c.group);
+    if (!g) { g = { name: c.group, items: [] }; groups.push(g); }
+    g.items.push(c);
+  });
+
+  sideNav.innerHTML = '';
+  groups.forEach(g => {
+    const h = document.createElement('div');
+    h.className = 'grp-title';
+    h.textContent = g.name;
+    sideNav.appendChild(h);
+
+    g.items.forEach(c => {
+      const p = state.progress[c.id] || { solved: 0, total: c.total };
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ch-btn' + (c.id === state.activeId ? ' active' : '');
+      btn.dataset.id = c.id;
+      const done = p.solved >= (p.total || c.total);
+      btn.innerHTML = `
+        <span class="ch-tag">${c.id}</span>
+        <div class="ch-info">
+          <div class="ch-name">${c.title}</div>
+          <div class="ch-sub">${c.sub}</div>
+        </div>
+        <span class="ch-cnt ${done ? 'done' : ''}">${p.solved}/${p.total || c.total}</span>
+      `;
+      btn.onclick = () => {
+        selectChapter(c.id);
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      };
+      sideNav.appendChild(btn);
+    });
+  });
+
+  // 更新總進度
+  let totalSolved = 0, totalAll = 0;
+  CHAPTERS.forEach(c => {
+    const p = state.progress[c.id];
+    totalAll += (p && p.total) ? p.total : c.total;
+    totalSolved += (p && p.solved) ? Math.min(p.solved, p.total || c.total) : 0;
+  });
+  document.getElementById('total-progress-text').textContent = `${totalSolved} / ${totalAll} 題`;
+  document.getElementById('total-progress-fill').style.width = totalAll ? `${(totalSolved / totalAll * 100).toFixed(1)}%` : '0%';
+}
+
+function applySettingsToFrame() {
+  document.documentElement.dataset.theme = state.theme;
+  const themeBtn = document.getElementById('theme-btn');
+  themeBtn.textContent = state.theme === 'dark' ? '☀ 淺色' : '☾ 深色';
+  themeBtn.classList.toggle('active', state.theme === 'dark');
+
+  const fontLabels = { normal: '字級：標準', large: '字級：放大', xlarge: '字級：特大' };
+  const fontBtn = document.getElementById('font-btn');
+  fontBtn.textContent = fontLabels[state.fontScale];
+  fontBtn.classList.toggle('active', state.fontScale !== 'normal');
+
+  try {
+    frame.contentWindow?.postMessage({
+      type: 'portal-settings',
+      theme: state.theme,
+      fontScale: state.fontScale
+    }, '*');
+  } catch (e) {}
+}
+
+function selectChapter(chId) {
+  const idx = CHAPTERS.findIndex(c => c.id === chId);
+  if (idx < 0) return;
+  state.activeId = chId;
+  saveState();
+
+  const ch = CHAPTERS[idx];
+  document.getElementById('cur-title').textContent = `${ch.id} ${ch.title}`;
+  const p = state.progress[ch.id];
+  const cnt = (p && p.total) ? p.total : ch.total;
+  document.getElementById('cur-badge').textContent = `共 ${cnt} 題`;
+
+  document.getElementById('prev-ch').disabled = idx === 0;
+  document.getElementById('next-ch').disabled = idx === CHAPTERS.length - 1;
+
+  frame.src = `chapters/${encodeURIComponent(ch.id)}.html`;
+  renderNav();
+}
+
+frame.addEventListener('load', () => {
+  applySettingsToFrame();
+});
+
+window.addEventListener('message', ev => {
+  const d = ev.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'portal-progress' && d.chapter) {
+    state.progress[d.chapter] = { solved: d.solved || 0, total: d.total || 0 };
+    saveState();
+    renderNav();
+    if (d.chapter === state.activeId) {
+      document.getElementById('cur-badge').textContent = `已完成 ${d.solved} / ${d.total} 題`;
+    }
+  }
+});
+
+document.getElementById('prev-ch').onclick = () => {
+  const idx = CHAPTERS.findIndex(c => c.id === state.activeId);
+  if (idx > 0) selectChapter(CHAPTERS[idx - 1].id);
+};
+document.getElementById('next-ch').onclick = () => {
+  const idx = CHAPTERS.findIndex(c => c.id === state.activeId);
+  if (idx < CHAPTERS.length - 1) selectChapter(CHAPTERS[idx + 1].id);
+};
+document.getElementById('theme-btn').onclick = () => {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  saveState();
+  applySettingsToFrame();
+};
+document.getElementById('font-btn').onclick = () => {
+  const order = ['normal', 'large', 'xlarge'];
+  state.fontScale = order[(order.indexOf(state.fontScale) + 1) % order.length];
+  saveState();
+  applySettingsToFrame();
+};
+
+document.getElementById('menu-btn').onclick = () => {
+  sidebar.classList.add('open');
+  backdrop.classList.add('open');
+};
+backdrop.onclick = () => {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('open');
+};
+
+applySettingsToFrame();
+selectChapter(state.activeId);
+</script>
+</body>
+</html>
