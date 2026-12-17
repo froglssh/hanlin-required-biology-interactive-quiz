@@ -1034,6 +1034,109 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
 .explbox .ex p{margin:0 0 6px}.explbox .ex p:last-child{margin-bottom:0}
 .explbox .ex ul{margin:0;padding-left:20px}.explbox .ex li{margin:3px 0}
 </style>
+<style>
+#play:not([data-kind=kiwi]) #kiwi,#play[data-kind=kiwi] :is(#grid,#read-task-stem,.input-help),#kiwi [hidden]{display:none!important}
+#play[data-kind=kiwi]{height:auto!important}
+#kiwi{max-width:1230px;margin:auto;padding:5px 8px 18px;font:15px/1.5 var(--sans);color:var(--ink);scroll-margin-top:68px}
+#kiwi :is(p,h2,h3,fieldset){margin:0;line-height:1.45}
+#kiwi button{font:inherit;font-weight:600;cursor:pointer;min-height:40px;border:1px solid var(--line);color:inherit;background:var(--surface);padding:6px 11px;border-radius:8px}
+#kiwi button:hover:enabled{background:var(--accent-soft);border-color:var(--accent)}
+#kiwi button:disabled{cursor:default;opacity:.64}
+#kiwi :focus-visible{outline:3px solid #c9862c;outline-offset:2px}
+.ki-head,.ki-row,.ki-title,.ki-strip,.ki-ops,.ki-kit,#ki-controls,.ki-scale{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#kiwi h2{font:700 23px/1.3 var(--serif)}
+#kiwi h3{font-size:20px}
+.ki-head>span{font-size:14px;color:var(--ink-2)}
+.ki-head b{color:var(--ink);font-family:var(--mono)}
+#kiwi nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 11px}
+#kiwi nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 0;font-size:14px}
+#kiwi nav small{font:600 12px var(--mono);color:var(--accent)}
+#kiwi nav [aria-pressed=true],#kiwi #ki-act{color:white;background:#145643;border-color:#145643}
+#kiwi nav [aria-pressed=true] small{color:#d8f29c}
+#kiwi #ki-act{margin-left:auto;padding-inline:18px}
+#kiwi #ki-act:hover,#kiwi nav [aria-pressed=true]:hover{background:#0a4236}
+.ki-lab{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.ki-desk,.ki-side{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;border-radius:15px;padding:15px 17px}
+.ki-desk{background:#193e36;color:#fffdf3}
+.ki-strip{font-size:14px;color:#e3f2ea}
+.ki-strip b{display:flex;align-items:center;gap:9px}
+.ki-strip b:before{content:"";width:9px;height:9px;border-radius:50%;background:#c4df87}
+#ki-view{overflow:hidden;flex:1;display:grid;place-items:center;position:relative;min-height:280px;border-radius:10px;background:radial-gradient(ellipse at 50% 15%,#fbfcf4,transparent 72%),linear-gradient(#d8e9dc 69%,#d1dbca 69%,#ebede0 70%,#e2e7da)}
+#ki-view>svg,#ki-view>img,#ki-photo{position:absolute;display:block;max-height:100%;max-width:100%;user-select:none;-webkit-user-select:none}
+#ki-view>svg{width:100%;height:100%}
+#kiwi[data-state=work] #ki-view>svg{touch-action:none;cursor:pointer}
+#kiwi[data-state=done] #ki-view:has(>img){background:white}
+#ki-view>img{object-fit:contain;height:100%;width:100%}
+#ki-photo{aspect-ratio:619/640;height:100%;cursor:crosshair}
+#ki-photo img{display:block;width:100%;height:100%;pointer-events:none}
+#ki-view:has(#ki-photo){background:#013735}
+#ki-mark{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border:3px solid #ffdf59;border-radius:50%;box-shadow:0 0 0 1px #493619,inset 0 0 0 1px #493619;pointer-events:none}
+#ki-tool{cursor:grab}
+#ki-tool.held,#ki-tool:hover{filter:drop-shadow(0 4px 4px #14392850)}
+#ki-tool:active{cursor:grabbing}
+#ki-instruction{text-align:center;font-size:14px;color:#f1f6e6}
+.ki-side{border:1px solid var(--line);background:var(--surface)}
+.ki-title{justify-content:flex-start;gap:11px}
+.ki-title span{background:var(--accent-soft);font-size:13px;font-weight:700;padding:4px 9px;border-radius:6px}
+#ki-content{flex:auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+#kiwi fieldset{border:0;padding:0;min-width:0}
+#kiwi legend{font-size:14px;font-weight:700;padding:0;margin-bottom:4px;color:var(--ink-2)}
+#kiwi fieldset>div{display:flex;gap:6px;flex-wrap:wrap}
+#kiwi fieldset button{font-size:14px;flex:auto;padding:6px 9px;min-height:40px}
+#kiwi fieldset [aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#kiwi fieldset.miss [aria-pressed=true]{background:#fff0d1;color:#8a390f;border-color:#bb6a26;box-shadow:none}
+#kiwi #ki-msg{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--surface-2);color:var(--ink-2)}
+#kiwi #ki-msg.warn{background:#fff1d7;color:#833d0e}
+#kiwi #ki-msg.ok{background:var(--accent-soft);color:var(--ink);font-size:16px;padding:14px}
+.ki-kit,.ki-ops,#ki-controls{justify-content:flex-start;flex-wrap:wrap}
+.ki-kit span{padding:4px 9px;border:1px solid var(--line);border-radius:5px;font-size:14px}
+.ki-ops b{font-size:15px;color:var(--ink-2);padding-bottom:5px;flex:auto;text-align:center;border-bottom:3px solid var(--line)}
+.ki-ops b.on{color:var(--ink);border-color:var(--accent)}
+#kiwi #ki-do{font-size:19px;font-weight:650;line-height:1.6}
+#ki-controls:empty{display:none}
+#ki-controls progress,#ki-controls input{accent-color:#268269;flex:1;min-width:0;height:24px}
+.ki-scale{flex:1;min-width:150px}
+#kiwi .ki-scale button{font-size:20px;width:42px;padding:0}
+.ki-review p{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.ki-review small{font-size:14px;color:var(--ink-2)}
+#topbar #track .tseg.pending.now{background:#155546;color:white}
+@media(min-width:851px) and (max-height:790px){
+ #kiwi{font-size:14px}
+ .ki-desk,.ki-side{padding:11px 14px;gap:7px}
+ #kiwi nav{margin:6px 0 8px}
+ #kiwi fieldset button{min-height:35px;padding:5px 8px}
+ #ki-content{gap:6px}
+ #kiwi #ki-msg{padding-block:7px}
+ .ki-lab{min-height:clamp(400px,calc(100dvh - 289px),500px)}
+}
+@media(min-width:851px) and (min-height:791px){.ki-lab{min-height:clamp(470px,calc(100dvh - 325px),610px)}}
+@media(max-width:850px){
+ #kiwi{padding:4px 0 20px;font-size:14px}
+ .ki-lab{grid-template-columns:minmax(0,1fr);gap:9px}
+ #kiwi nav{grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0}
+ #kiwi nav button{min-height:33px;font-size:13px;gap:3px}
+ #kiwi nav small{font-size:10px}
+ #kiwi h2{font-size:19px}
+ #kiwi h3{font-size:18px}
+ .ki-desk,.ki-side{padding:10px;gap:7px}
+ .ki-strip,#ki-instruction{font-size:12px}
+ #ki-view{height:clamp(184px,54vw,306px);min-height:0;flex:none}
+ #kiwi[data-state=plan] #ki-view{height:clamp(125px,37vw,220px)}
+ #kiwi[data-state=plan] .ki-desk{display:none}
+ #kiwi fieldset button{font-size:14px;padding:5px 8px}
+ #kiwi #ki-do{font-size:16px}
+ #ki-content{gap:8px}
+ .ki-head>span{font-size:12px}
+ .ki-kit span{font-size:12px;padding:3px 6px}
+ .ki-ops b{font-size:14px}
+ body:has(#play[data-kind=kiwi]:not(.hidden)) #bar .barin{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+.ki-log{padding:14px;border-radius:10px;background:var(--surface-2);margin:15px 0}
+.ki-log summary{color:var(--ink);font-weight:700;cursor:pointer}
+.ki-log>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:6px 18px;margin-top:9px}
+.ki-log p{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0;margin:0;border-top:1px solid var(--line);font-size:14px}
+.ki-log span{color:var(--ink-2)}
+</style>
 
 <style id="portal-quiz-only-css">
   /* 隱藏非互動題目介面（主頁、圖解、影片、簡報、返回首頁/圖解按鈕） */
@@ -1190,7 +1293,7 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
       <div class="section-heading"><div><span class="edition">CHOOSE YOUR PATH</span><h2 id="routes-title">選一條路，開始探索。</h2></div><p>第一次學習，建議從圖解出發。</p></div>
       <div class="route-grid">
         <article class="route"><span class="route-no">01 / EXPLORE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7q8-2 15 3q7-5 15-3v25q-8-2-15 2q-7-4-15-2Z M20 10v24 M10 13l6 2 M24 15l6-2 M10 19l6 2 M24 21l6-2"/></svg><h3>讀懂圖像與證據</h3><p>9 張圖解，循著「DNA 的粗萃取」的線索，觀察圖像，再解釋證據。</p><div class="route-actions"><button id="route-learn">進入圖解教學 ↗</button><span class="edition">可全螢幕投影</span></div></article>
-        <article class="route"><span class="route-no">02 / CHALLENGE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26v28H7Z M13 14l3 3l6-6 M13 24l3 3l6-6 M25 16h4 M25 26h4"/></svg><h3>讓推理成為答案</h3><p>完成 6 道多元任務。保留操作與推理，整理自己的學習診斷卡。</p><div class="route-actions"><button id="route-play">開始互動練習 ↗</button><span class="edition">可自由選題</span></div></article>
+        <article class="route"><span class="route-no">02 / CHALLENGE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26v28H7Z M13 14l3 3l6-6 M13 24l3 3l6-6 M25 16h4 M25 26h4"/></svg><h3>讓推理成為答案</h3><p>完成 6 道任務。第 6 題從挑選材料到收集白色棉絮，親手模擬奇異果 DNA 粗萃取。</p><div class="route-actions"><button id="route-play">開始互動練習 ↗</button><span class="edition">可自由選題</span></div></article>
         <article class="route"><span class="route-no">03 / PRESENT</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h30v22H5Z M20 29v7 M13 36h14 M17 13l8 5-8 5Z"/></svg><h3>把課堂搬上螢幕</h3><p>18 頁原始簡報與原有逐步畫面，用方向鍵掌握課堂節奏。</p><div class="route-actions"><button id="go-show">開啟課堂簡報 ↗</button></div></article>
 
         <article class="route"><span class="route-no">04 / WATCH</span><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="3"/><path d="M16 14l10 6-10 6Z"/></svg><h3>教學影片</h3><p>跟著教學影片梳理DNA 的粗萃取，依自己的節奏播放、暫停與複習。</p><div class="route-actions"><button id="route-video">觀看教學影片 ↗</button><span class="edition">影片播放</span></div></article>
@@ -1220,7 +1323,7 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
     </div>
   </div></div></div></section>
 
-  <section id="play" class="hidden"><div class="grid" id="grid">
+  <section id="play" class="hidden"><section id="kiwi" aria-label="奇異果 DNA 實作"></section><div class="grid" id="grid">
     <div class="stage" id="stagecard">
       <button class="board-zoom" id="board-zoom" type="button" aria-pressed="false">放大操作圖</button>
       <svg class="board" id="board" viewBox="0 0 600 530" role="group" aria-label="細胞構造操作區"></svg>
@@ -1455,16 +1558,7 @@ const STAGES=[
   return{ok:true};},
  why:'以水溶解 → RNA 酶、蛋白酶分解雜質 → 苯酚—氯仿去除蛋白質，取上層水層 → 異丙醇或 100% 酒精使 DNA 沉澱 → 70% 酒精去鹽、乾燥。',
  refs:[R('f17_1','原始簡報第 17 張　純化（1）–（5）'),R('f18_0','原始簡報第 18 張　純化（6）–（9）')]},
-{g:'g3',t:'DNA 粗萃取觀念總檢查',sub:'課本 P106–P108 綜合。',
- kind:'multi',q:'關於 DNA 的粗萃取，下列哪些敘述正確？',hint:'選出 3 項。',
- opts:[{t:'加入酒精後要用力攪拌，DNA 才會析出',ok:false,tag:'D6'},
-  {t:'清潔劑能破壞膜上的磷脂，所以能打破細胞膜與核膜',ok:true},
-  {t:'95% 酒精能溶解 DNA，所以 DNA 會溶在上層的酒精中',ok:false,tag:'D4'},
-  {t:'沒有嫩精時，可以改用鳳梨汁或木瓜汁',ok:true},
-  {t:'過濾時要保留紗布上的殘渣，因為 DNA 留在殘渣裡',ok:false,tag:'D8'},
-  {t:'最後得到的是 DNA 粗萃取物，仍含有部分蛋白質',ok:true}],
- why:'清潔劑破壞磷脂而打破膜；鳳梨汁、木瓜汁也含分解蛋白質的酵素；DNA 不溶於酒精，而且不可攪拌；DNA 在濾液中；產物是仍含蛋白質的粗萃取物。',
- refs:[R('f15_2','原始簡報第 15 張　討論 1、2 參考答案'),R('tb108','課本 P108　步驟 9 與討論')]}
+{g:'g3',t:'奇異果 DNA 實作',sub:'課本第 106～108 頁',kind:'kiwi',q:'選擇器材與試劑，親手完成 DNA 粗萃取。'}
 ];
 
 </script>
@@ -1549,44 +1643,10 @@ document.addEventListener('keydown',e=>{
 <script>
 const el=id=>document.getElementById(id);
 
-STAGES[5] = {
-  g:'g3', t:'DNA 粗萃取觀念總檢查', sub:'課本 P106–P108 綜合。',
-  kind:'drag', q:'把 6 張 DNA 粗萃取的觀念卡片，分類拖進「✓ 正確觀念」或「✕ 錯誤迷思」。',
-  hint:'思考清潔劑、蛋白酶（嫩精／鳳梨汁）、過濾殘渣或濾液，以及 95% 酒精的作用。',
-  note:'6 個空格、6 張卡片', sceneH:368,
-  scene:()=>`<rect width="600" height="368" fill="#FAF7F0"/>
-    <rect x="8" y="8" width="288" height="352" rx="12" fill="#E9F2E0" stroke="#4A7C3A" stroke-width="1.5"/>
-    <text x="152" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#2D5A27">✓ 正確觀念</text>
-    <rect x="304" y="8" width="288" height="352" rx="12" fill="#FCECE9" stroke="#C04B3A" stroke-width="1.5"/>
-    <text x="448" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#9E3122">✕ 錯誤迷思</text>`,
-  slots:[
-    S('t1',152,96,266,64,'t'), S('t2',152,188,266,64,'t'), S('t3',152,280,266,64,'t'),
-    S('f1',448,96,266,64,'f'), S('f2',448,188,266,64,'f'), S('f3',448,280,266,64,'f')
-  ],
-  pieces:[
-    LBL('ok1','清潔劑破壞磷脂，打破細胞膜與核膜',258,58,14),
-    LBL('ok2','無嫩精時，可改用鳳梨汁或木瓜汁',258,58,14),
-    LBL('ok3','最後為 DNA 粗萃取物，仍含部分蛋白質',258,58,14),
-    LBL('no1','加酒精後要用力攪拌，DNA 才會析出',258,58,14),
-    LBL('no2','95% 酒精能溶解 DNA 使其溶於上層',258,58,14),
-    LBL('no3','過濾時保留紗布殘渣，DNA 在殘渣裡',258,58,14)
-  ],
-  sol:{t1:'ok1',t2:'ok2',t3:'ok3',f1:'no1',f2:'no2',f3:'no3'},
-  shuffle:true,
-  check(m){
-    const v=Object.values(m).filter(Boolean);
-    if(v.length<6)return{ok:false,msg:'6 張卡片都要放入欄位。',tags:[]};
-    const wT=['t1','t2','t3'].filter(k=>!m[k].id.startsWith('ok')).length;
-    const wF=['f1','f2','f3'].filter(k=>!m[k].id.startsWith('no')).length;
-    if(wT||wF)return{ok:false,msg:`有 ${wT+wF} 張分類有誤：DNA 不溶於冰酒精且不可用力攪拌；DNA 在濾液中不在殘渣裡；鳳梨／木瓜汁含蛋白酶可替代嫩精。`,tags:['D4','D6','D8']};
-    return{ok:true};
-  },
-  why:'清潔劑破壞磷脂而打破膜；鳳梨汁、木瓜汁也含分解蛋白質的酵素；DNA 不溶於酒精，而且不可攪拌；DNA 在濾液中；產物是仍含蛋白質的粗萃取物。'
-};
-
+const __PORTAL_KEEP_KINDS = new Set(['drag', 'build', 'order', 'bench', 'scope', 'hunt', 'kiwi']);
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
-  if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {
+  if (s && __PORTAL_KEEP_KINDS.has(s.kind)) {
     __PORTAL_KEEP_IDX.push(i);
   }
 });
@@ -1596,8 +1656,410 @@ const REVEAL_N=5;   /* 答錯幾次後自動顯示答案 */
 const SOLS={};
 let ST={idx:0,tries:{},errors:{},tags:{},passed:{},revealed:{},drafts:{},who:{n:'',c:'',s:''},t0:0,done:false};
 let fillv=[];let place={},sel=null,answered=false,pick=new Set(),order=[],layout={},currentRendered=false;
+/* 活動 2-1 第六題。圖版沿用本頁的翰林教材，操作區為程式繪製的示意圖。 */
+const kiwi=(()=>{
+const q=(label,items,ok,hint)=>({label,items:items.split('|'),ok,hint});
+const tools=q('量取器材','接種環|漏斗|10 mL 量筒',2,'要讀出體積，請找有毫升刻度的器材。');
+const liquid='溶液一 · 清潔劑＋高濃度食鹽水|溶液二 · 含木瓜酵素的嫩精|冷凍過的 95% 酒精';
+const grind=q('加入後的動作','靜置 5 分鐘|立即過濾|繼續搗爛 3 分鐘',2,'加入這份溶液後，還要讓果泥和溶液充分接觸。');
+const steps=[
+['1','取材','準備奇異果','依照課本，為一組同學準備一份可搗碎的植物材料。','D5','st1',[
+q('材料','整顆帶皮奇異果|去皮奇異果 ¼ 顆|只取奇異果的皮',1,'取柔嫩的果肉，注意這是每組的用量。'),
+q('盛裝器材','研缽|量筒|試管',0,'下一步要用杵，哪一種容器能承受搗壓？'),
+q('處理方式','先用酒精浸泡|先用紗布包緊|直接放入容器',2,'先準備果肉，之後才加入試劑。')], '去皮奇異果 ¼ 顆放進研缽，方便接下來均勻搗碎。'],
+['2','搗碎','把果肉變成果泥','先處理果肉組織，讓後續加入的溶液更容易接觸細胞。','D5','st2',[
+q('操作器材','玻棒|滴管|杵',2,'選擇可配合研缽施力的器材。'),
+q('此時要加入什麼？','溶液二|先不加溶液|冷凍過的酒精',1,'先進行物理性的處理，再處理膜和蛋白質。'),
+q('操作與時間','持續搗爛 1 分鐘|靜置 5 分鐘|攪拌 3 分鐘',0,'這是第一次搗碎，所需時間比加溶液後短。')], '先用杵搗爛 1 分鐘。組織破碎後，溶液更容易接觸細胞。'],
+['3a','破膜','讓染色質釋出','果泥已備妥。選一種能作用於細胞膜與核膜的溶液，再決定如何加入。','D1','st2',[
+tools,q('第一份溶液',liquid,0,'膜含有磷脂，哪種成分能破壞膜構造？'),grind], '量取 10 mL 溶液一，加入後繼續搗爛 3 分鐘。清潔劑破壞膜，高濃度食鹽水使 DNA 留在水溶液中。'],
+['3b','去蛋白','使 DNA 與蛋白質分離','染色質已釋出。接下來要分解與 DNA 結合的蛋白質。','D3','st2',[
+q('第二份溶液',liquid,1,'找能分解蛋白質的酵素。'),
+q('量取器材','10 mL 量筒|漏斗|接種環',0,tools.hint),
+q('接下來要怎麼做？','直接倒進試管|再搗爛 3 分鐘|靜置 1 分鐘',1,grind.hint)],'加入 2～3 mL 溶液二，再搗爛 3 分鐘。嫩精中的木瓜酵素可分解蛋白質，但不代表已完全去除。'],
+['4','過濾','分開果渣與液體','研缽裡仍有果肉碎塊。選好過濾裝置，再親手留下後續要用的部分。','D8','st4',[
+q('漏斗內放什麼？','不放任何材料|雙層紗布|黑色紙',1,'需要讓液體通過，又能攔下較大的果肉碎塊。'),
+q('收集裝置','10 mL 量筒|另一張紗布|20 mL 玻璃試管與試管架',2,'收集容器稍後要用來觀察液體分層，且需穩定直立。'),
+q('過濾方式','讓液體自然流下|把整塊紗布塞入管底|把果渣刮入管中',0,'果渣和液體應留在不同位置。')], '用雙層紗布和漏斗攔住果渣。含 DNA 的水溶液流入試管，下一步保留濾液。'],
+['5','分層','形成可觀察的液層','試管裡已有濾液。挑選能使 DNA 析出的試劑，並設法保留清晰的交界。','D6','st5',[
+q('試劑與用量','溶液二 3 mL|蒸餾水約 5 mL|冷凍過的 95% 酒精約 5 mL',2,'選擇使 DNA 溶解度下降的試劑。'),
+q('加入方式','滴管沿管壁緩加|量筒從中央快倒|用杵混勻',0,'避免沖散原本的濾液，從管壁控制流速。'),
+q('加入後','攪拌 1 分鐘|靜置 5 分鐘|上下搖勻',1,'要觀察兩液交界，不能擾動液層。')], '以滴管沿管壁緩加約 5 mL 冷凍過的 95% 酒精，靜置 5 分鐘。DNA 在酒精中溶解度低，避免攪動才能看清交界。'],
+['6','觀察','找出析出的物質','觀察翰林教材中的試管。先決定觀察方法，再到圖中指出證據。','D7','st6',[
+q('如何觀察？','搖勻後看底部|保持試管穩定，從側面看|用玻棒打散再看',1,'保留原來的分層，讓視線對著兩液的交界。'),
+q('尋找哪一種現象？','白色棉絮狀物|綠色果肉沉澱|透明氣泡',0,'許多 DNA 聚在一起時，肉眼看到的是什麼形態？')], '在酒精與水溶液的交界附近，可見白色棉絮狀物。這是許多分子聚集的結果，肉眼看不到單一 DNA 分子。'],
+['7','捲取','收集棉絮狀物','讓白色物質附著在器材上，並去除多餘的液體。','D5','st7',[
+q('收集器材','量筒|漏斗|乾淨的接種環或玻棒',2,'選能伸入交界並讓棉絮附著的器材。'),
+q('收集方法','在交界處輕輕捲起|用力打散棉絮|把整管液體倒掉',0,'要讓棉絮纏在器材上，避免沖走。'),
+q('如何去除多餘液體？','加蒸餾水|用濾紙吸去|放回濾液',1,'利用紙張吸水，保留附著在器材上的物質。')], '以乾淨的接種環或玻棒捲起棉絮，再用濾紙吸去多餘的液體。'],
+['8','清洗','清洗附著的物質','樣品還沾有溶液。希望洗掉部分雜質，同時讓棉絮留在接種環上。','D4','st8',[
+q('清洗液','蒸餾水|冷凍過的 95% 酒精|溶液一',1,'選擇讓 DNA 不易溶解的液體。'),
+q('如何處理樣品？','放回果泥|用杵重新搗碎|留在接種環上輕洗',2,'保留已經捲起的樣品，輕輕清洗。')], '用冷凍過的 95% 酒精清洗附在接種環上的物質，洗去部分雜質。'],
+['9','乾燥','留下實驗成果','選擇能清楚襯出白色樣品的背景，並為最後的產物寫下正確名稱。','D7','',[
+q('放置位置','黑色紙|白色濾紙|原本的研缽',0,'找一個與白色反差大的背景。'),
+q('最後的動作','再加清潔劑|放入水中|等待乾燥',2,'前一步已經清洗完畢，現在要讓殘留液體揮發。'),
+q('產物標籤','單一 DNA 分子|DNA 粗萃取物，仍含部分蛋白質|完全純化的 DNA',1,'想一想，這些步驟能保證去除所有蛋白質嗎？')], '放在黑色紙上待其乾燥。得到的是奇異果 DNA 粗萃取物，仍含有部分蛋白質。']
+];
+const tasks=[['fruit'],['pound'],['measure','pour','pound'],['measure','pour','pound'],['cloth','filter','keep'],['aim','drip','wait'],['find'],['wind','blot'],['wash'],['paper','dry']];
+const $=id=>el('ki-'+id),root=()=>el('kiwi'),current=()=>STAGES[ST.idx].kind==='kiwi';
+const int=(v,max,z=0)=>Number.isInteger(v)&&v>=0&&v<=max?v:z;
+function restore(v){
+ const a=v?.v===1?v:{},done=int(a.done,10);
+ return {v:1,done,at:int(a.at,Math.min(9,done),Math.min(9,done)),started:a.started===true,
+ rows:steps.map((step,i)=>{
+ const r=a.rows?.[i]||{},past=i<done,ready=past||i===done&&r.ready===true;
+ return {choices:step[6].map((g,j)=>ready?g.ok:int(r.choices?.[j],g.items.length-1,-1)),
+ errors:int(r.errors,99999),help:r.help===true,ready,part:past?tasks[i].length:ready?int(r.part,tasks[i].length-1):0,
+ ml:int(r.ml,20),progress:int(r.progress,100),right:r.right===true}
+ })};
+}
+let d,i,r,task,token=0,drag=null,timer;
+function saveWork(){ST.drafts[5]={kiwi:d};save()}
+function change(){const first=!d.started;d.started=true;saveWork();if(first)drawTrack()}
+const summary=()=> (ST.drafts?.[5]?.kiwi?.done||0)+'/10 項操作';
+function details(){
+ const a=ST.drafts?.[5]?.kiwi;if(!a?.started)return '';
+ return '<details class="ki-log" open><summary>第 6 題 · 奇異果 DNA 實作紀錄</summary><div>'+steps.map(([n,t],j)=>{
+ const row=a.rows[j],status=j<a.done?'完成':row.ready?'操作中':j===a.done?'準備中':'待完成';
+ return '<p><b>'+n+' '+t+'</b><span>'+status+(row.help?' · 參考解答':'')+(row.errors?' · 答錯 '+row.errors+' 次':'')+(j>=2&&j<=3&&row.part>0&&row.ml>0?' · '+row.ml/2+' mL':'')+'</span></p>'
+ }).join('')+'</div></details>'
+}
+function report(){const a=ST.drafts?.[5]?.kiwi;if(!a)return [];
+ return ['','【第 6 題　奇異果 DNA 實作】',...steps.map(([n,title],j)=>{
+ const row=a.rows[j];return n+' '+title+'　'+(j<a.done?'完成':row.ready?'操作中':'待完成')+(row.help?'（看過提示解答）':'')+'，答錯 '+row.errors+' 次'+(j>=2&&j<=3&&row.part>0&&row.ml>0?'，量取 '+row.ml/2+' mL':'');
+ })]}
+function mount(v){d=restore(v);ST.attempts=ST.attempts||{};answered=d.done===10;render(d.at)}
+function stop(){clearInterval(timer);drag=null;token++}
+function say(t,kind=''){$('msg').className=kind;$('msg').textContent=t}
+function button(text,hide=false){
+ $('act').textContent=el('check-btn').textContent=text;
+ el('check-btn').classList.toggle('hidden',answered||hide);$('act').hidden=hide;
+ el('next-btn').classList.toggle('hidden',!answered);el('next-btn').textContent='查看診斷卡';
+ el('skip-btn').classList.toggle('hidden',answered);el('barmsg').textContent='第 6 題 · '+summary()
+}
+function render(n){
+ stop();d.at=i=n;r=d.rows[i];task=tasks[i][r.part];
+ const [no,name,title,goal,tag,pic,groups,why]=steps[i],past=i<d.done;
+ root().dataset.state=past?'done':r.ready?'work':'plan';
+ root().innerHTML=`<div class="ki-head"><h2>奇異果 DNA 實作</h2><span>完成 <b>${d.done} / 10</b> 項操作</span></div>
+ <nav aria-label="依課本步驟進行">${steps.map(([a,b],j)=>`<button data-ki-step="${j}" aria-pressed="${i===j}" ${j>d.done?'disabled':''}><small>${j<d.done?'✓':a}</small>${b}</button>`).join('')}</nav>
+ <div class="ki-lab">
+ <div class="ki-desk"><div class="ki-strip"><b>${past?'實驗紀錄':r.ready?'動手操作':'實驗檯'}</b><span>翰林 · 第 ${i<6?107:108} 頁 · 步驟 ${no}</span></div>
+ <div id="ki-view"></div><div id="ki-instruction"></div></div>
+ <div class="ki-side"><div class="ki-title"><span>步驟 ${no}</span><h3>${title}</h3></div>
+ <div id="ki-content"></div><div id="ki-msg" role="status"></div>
+ <div class="ki-row"><button id="ki-hint">提示</button><button id="ki-clear">重選</button><button id="ki-act"></button></div></div></div>`;
+ root().querySelectorAll('[data-ki-step]').forEach(b=>b.onclick=()=>{render(+b.dataset.kiStep);saveWork()});
+ $('act').onclick=check;$('hint').onclick=hint;$('clear').onclick=()=>{if(!r.ready){r.choices.fill(-1);}else{r.progress=0;if(task==='measure')r.ml=0}render(i);change()};
+ if(past){
+  $('hint').hidden=$('clear').hidden=true;
+  if(pic)$('view').innerHTML=`<img src="${IMG[pic]}" alt="翰林教材圖 · ${title}">`;else scene('result');
+  $('instruction').textContent=pic?'翰林教材原圖 · '+name:'模擬結果 · 黑色紙上的粗萃取物';
+  $('content').innerHTML=`<div class="ki-review">${groups.map((g,j)=>`<p><small>${g.label}</small><b>${g.items[g.ok]}</b></p>`).join('')}</div>`;
+  say((r.help?'參考解答後完成。':'✓ 已完成。')+why,'ok');
+  button(i===9?'查看診斷卡':'下一步 → '+steps[i+1][1]);
+ }else if(!r.ready){
+  scene('start');$('instruction').textContent='操作示意 · '+['待處理的奇異果','研缽中的果肉','搗碎的果泥','已加入溶液一','含果渣的混合液','試管中的濾液','靜置後的試管','已找到白色棉絮','接種環上的樣品','清洗後的樣品'][i];
+  $('content').innerHTML=`<p class="ki-goal">${goal}</p>${groups.map((g,j)=>`<fieldset><legend>${g.label}</legend><div>${g.items.map((t,k)=>`<button data-pick="${j}-${k}" aria-pressed="${r.choices[j]===k}">${t}</button>`).join('')}</div></fieldset>`).join('')}`;
+  root().querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    const [j,k]=b.dataset.pick.split('-').map(Number);r.choices[j]=k;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));
+    b.closest('fieldset').classList.remove('miss');change();planNote()
+  });
+  planNote();button('檢查準備');
+ }else{
+  $('content').innerHTML=`<div class="ki-kit">${groups.map(g=>`<span>${g.items[g.ok]}</span>`).join('')}</div>
+  <div class="ki-ops">${tasks[i].map((m,j)=>`<b class="${j===r.part?'on':''}">${j<r.part?'✓':j+1} ${instructions[m][0]}</b>`).join('')}</div>
+  <p id="ki-do">${instructions[task][1]}</p><div id="ki-controls"></div>`;
+  $('clear').hidden=!['measure','pound','drip','wind'].includes(task);$('clear').textContent='重來';
+  scene(task);wire();$('instruction').textContent=instructions[task][2];
+ }
+}
+function planNote(){const n=r.choices.filter(x=>x>=0).length;say(n===r.choices.length?'準備就緒了嗎？檢查後就能在實驗檯動手操作。':'每列選一項，已選 '+n+' / '+r.choices.length+'。')}
+function hint(){if(!r.ready){const gs=steps[i][6],j=gs.findIndex((g,k)=>r.choices[k]!==g.ok);say(j<0?'準備正確，可以開始。':gs[j].hint)}else say(instructions[task][3])}
+function wrong(msg,tag){
+ r.errors++;ST.errors[5]=(ST.errors[5]||0)+1;addTags([tag||steps[i][4]]);
+ if(r.errors>=REVEAL_N){r.help=true;
+  if(!r.ready){r.choices=steps[i][6].map(g=>g.ok);r.ready=true;render(i);say('已列出正確選擇。請依上方說明完成操作。','warn')}
+  else say(msg+' '+instructions[task][3],'warn')
+ }else say(msg,'warn');
+ change()
+}
+function attempt(){ST.attempts[5]=(ST.attempts[5]||0)+1}
+function advance(){
+ r.progress=0;r.part++;
+ if(r.part===tasks[i].length){d.done=i+1;
+ if(d.done===10){answered=true;ST.passed[5]=true;ST.tries[5]=1+(ST.errors[5]||0);if(d.rows.some(a=>a.help))ST.revealed[5]=true}
+ }
+ change();render(i);drawTrack();if(innerWidth<850)root().scrollIntoView({block:'start',behavior:'instant'})
+}
+function check(){
+ if(i<d.done){if(i===9){finish();return}render(i+1);saveWork();if(innerWidth<850)root().scrollIntoView({block:'start',behavior:'instant'});return}
+ if(!r.ready){
+  if(r.choices.includes(-1)){say('還有一列沒選好，請先選完。','warn');return}
+  const gs=steps[i][6],bad=gs.findIndex((g,k)=>r.choices[k]!==g.ok);attempt();
+  if(bad>=0){root().querySelectorAll('fieldset').forEach((f,j)=>f.classList.toggle('miss',j===bad));wrong(gs[bad].label+'再想想。'+gs[bad].hint,i===5&&bad===0?'D4':null);return}
+  r.ready=true;change();render(i);if(innerWidth<850)root().scrollIntoView({block:'start',behavior:'instant'});return
+ }
+ perform()
+}
+
+
+const instructions={
+ fruit:['放入果肉','將左側的奇異果拖進研缽。也可以點選果肉，再點研缽。','拖曳果肉 → 研缽','將果肉放到右側的缽口。'],
+ pound:['搗碎','拖動杵，向下搗壓再向上提起，完成三次。也可逐次按下按鈕。','上下拖動杵 · 次數為操作模擬','抓住杵往下拖，再拉回上方。'],
+ measure:['量取','在量筒上拖動液面，或移動刻度滑桿。依課本選定用量，再讀取體積。','液面平視 · 每小格 0.5 mL','依課本，溶液一量取 10 mL，溶液二量取 2～3 mL。'],
+ pour:['加入','把量好的溶液拖到研缽口。也可點選量筒，再點研缽。','把量筒移到研缽上方','把左側量筒拖至右側果泥。'],
+ cloth:['裝紗布','把雙層紗布拖到漏斗口，讓液體通過時能攔住果渣。','拖曳紗布 → 漏斗口','紗布應鋪在漏斗內。'],
+ filter:['倒入','將研缽移到裝好紗布的漏斗上方，分開果渣和液體。','拖曳研缽 → 漏斗口','將研缽移到右側的紗布上。'],
+ keep:['留樣','點選圖中接下來要保留的部分。','請直接點選果渣或濾液','DNA 已進入水溶液，留下試管裡的濾液。'],
+ aim:['定位','將滴管尖端移向試管口，在管壁或中央選一個位置。','移動滴管尖端，或點選管口位置','請對準任一側管壁，避開中央。'],
+ drip:['緩加','按住滴管的膠頭，讓酒精沿管壁慢慢流下。放開可暫停。','按住膠頭 · 模擬加入約 5 mL','持續按壓膠頭，直到進度完成。'],
+ wait:['靜置','讓試管保持不動，啟動快轉計時。觀察液體交界的變化。','模擬靜置 5 分鐘 · 已加速','啟動計時，等待計時結束。'],
+ find:['圈選','直接在教材圖中點選要收集的白色棉絮，再確認位置。','翰林教材圖 · 點選白色棉絮','找試管中間偏右、外觀像白色棉絮的聚集物。'],
+ wind:['捲取','按住環端附近，沿著虛線繞一圈，把棉絮捲起。也可分次轉動。','環繞虛線拖動 · 順逆時針皆可','沿著圓周穩定地繞一圈，或逐次按「轉動 ¼ 圈」。'],
+ blot:['吸液','將環端輕靠在濾紙上，吸掉多餘液體。','把接種環的樣品端移到濾紙','將有棉絮的一端移到右下方濾紙。'],
+ wash:['清洗','將接種環上的物質移入清洗液，輕洗後取出。','將環端移入酒精，再提起','先拖至杯內，再將環向上提起。'],
+ paper:['放置','將接種環上的物質移到黑色紙上。','拖曳樣品到黑色紙上','把白色物質放在紙張中央。'],
+ dry:['乾燥','啟動時間快轉，等待殘留液體揮發，觀察最後的樣品。','模擬乾燥 · 不代表實際所需時間','按「等待乾燥」觀察成果。']
+};
+const round=(x,y,w,h,fill,rad=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rad}" fill="${fill}"/>`;
+const label=(x,y,t,c='#234840',sz=16)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="middle" font-weight="650">${t}</text>`;
+const group=(x,y,body,k='')=>`<g transform="translate(${x} ${y})" ${k?`id="ki-${k}"`:''}>${body}</g>`;
+const shadow=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="10" fill="#193a3226"/>`;
+function fruit(){
+ return `<ellipse rx="66" ry="37" fill="#688735" transform="translate(0,7)"/><ellipse rx="67" ry="36" fill="url(#ki-green)" stroke="#8eac39" stroke-width="3"/><ellipse rx="21" ry="11" fill="#f6f6c6"/>`+Array.from({length:25},(_,j)=>{const a=j*Math.PI*2/25;return `<ellipse cx="${Math.cos(a)*36}" cy="${Math.sin(a)*20}" rx="2.6" ry="1.9" fill="#323e20"/><path d="M${Math.cos(a)*42} ${Math.sin(a)*23}L${Math.cos(a)*59} ${Math.sin(a)*31}" stroke="#faffb1" stroke-width="1.4"/>`}).join('')
+}
+function pulp(n=0){
+ return `<ellipse rx="80" ry="25" fill="${['#b3bd51','#b5bc5a','#bdc369','#cbcc82'][n]||'#b7c462'}"/>`+Array.from({length:32},(_,j)=>{
+ const a=j*2.4,l=Math.sqrt(j/32);
+ return `<ellipse cx="${Math.cos(a)*72*l}" cy="${Math.sin(a)*19*l-3}" rx="${n<1?11:2.5}" ry="${n<1?7:1.7}" fill="${(n<1?['#a1af37','#d0da6c','#bdce4b']:['#69722e','#f9f3b6','#546321'])[j%3]}"/>`
+ }).join('')
+}
+function bowl(n,x=342,y=178,scale=1){return group(x,y,`<g transform="scale(${scale})">${shadow(0,101,107)}
+<path d="M-121 0Q-113 100 0 104Q112 101 121 0Z" fill="url(#ki-china)" stroke="#bdac8a" stroke-width="2"/>
+<ellipse rx="121" ry="45" fill="#fffcf1" stroke="#d3c4a4" stroke-width="3"/><ellipse rx="106" ry="35" fill="url(#ki-inner)"/>${n<0?'':group(0,5,pulp(n))}</g>`)}
+function tube(x=355,n=1){
+ return group(x,0,`${shadow(0,284,72)}
+ <path d="M-55 51V235a55 55 0 0 0 110 0V51" stroke="#599497" stroke-width="3" fill="url(#ki-glass)"/>
+ <path d="M-49 183V235a49 49 0 0 0 98 0V183Z" fill="#c4cf74"/><ellipse cy="183" rx="49" ry="7" fill="#dee794"/>
+ <path id="ki-fluid" d="M-49 ${183-n*90} H49V183q-49 13 -98 0Z" fill="#80cce585"/>
+ <ellipse cy="51" rx="59" ry="9" stroke="#579096" stroke-width="3" fill="#effffd8c"/>
+ <path d="M-41 69V229" stroke="#fff9" stroke-width="7" stroke-linecap="round"/>
+ ${n===1&&i>=6?group(0,180,floss()):''}`)
+}
+function floss(){
+ const wave=k=>Math.sin(k*9.23);
+ return `<g stroke="white" stroke-width="1.5" fill="none" opacity=".96" stroke-linecap="round" style="filter:drop-shadow(0 1px 1px #37585e55)">${Array.from({length:25},(_,j)=>{
+   const a=wave(j+1),b=wave(j*5),c=wave(j*3+1);
+   return `<path d="M${-26+a*8} ${12*b} C${-12+14*b} ${23*c} ${18*a} ${-28*b} ${25+9*c} ${10*a} Q${10+12*c} ${25*b} ${-10+a*8} ${13*c}"/>`
+ }).join('')}</g>`
+}
+function ring(x,y,loaded=true){return group(x,y,`<g transform="rotate(30)">${round(-163,-10,81,20,'url(#ki-metal)')}<path d="M-88 0H-12" stroke="#5c7375" stroke-width="5"/><ellipse rx="13" ry="10" fill="none" stroke="#4c6265" stroke-width="3"/>${loaded?floss():''}</g>`,'tool')}
+function cylinder(x,ml){return group(x,0,`${shadow(0,269,69)}${round(-60,253,120,15,'#72a3a4',5)}
+ <path d="M-43 251V31L-54 18H43V251Z" fill="url(#ki-glass)" stroke="#5e9595" stroke-width="3"/>
+ <rect id="ki-volume" x="-39" y="${248-ml*21}" width="78" height="${ml*21}" fill="${i===2?'#5dbdba':'#e2b255'}" opacity=".84"/>
+ ${Array.from({length:21},(_,j)=>`<path d="M-42 ${248-j*10.5}h${j%2?13:24}" stroke="#295654" stroke-width="1.5"/>${j%2?'':label(-63,253-j*10.5,j/2,'#214640',14)}`).join('')}
+ ${label(16,60,'mL','#204b4a',14)}
+ <g id="ki-level" transform="translate(0 ${248-ml*21})"><path stroke="#154e4d" d="M-39 0H58" stroke-width="2"/><path d="M48 0l20 -9v18Z" fill="#165549"/></g>`)}
+function funnel(loaded){return group(356,0,`${shadow(0,277,77)}
+ ${round(-88,253,176,25,'#926640',5)}${round(-77,190,154,13,'#be9367',4)}
+ <path d="M-34 132V233a34 34 0 0 0 68 0V132Z" fill="url(#ki-glass)" stroke="#548f94" stroke-width="3"/>
+ ${loaded===2?'<path d="M-30 189V233a30 30 0 0 0 60 0V189Z" fill="#bac45b"/>':''}
+ <path d="M-99 53L-11 125V174H11V125L99 53Z" fill="#c5e7e7" stroke="#649398" stroke-width="3"/>
+ <ellipse cy="53" rx="99" ry="21" fill="#aacdcd" stroke="#548f94" stroke-width="3"/>
+ ${loaded?'<path d="M-102 36L0 106 102 36Q35 12 -102 36Z" fill="url(#ki-cloth)" stroke="#a6b9b3"/>':''}
+ ${loaded===2?group(0,48,pulp()):''}`)}
+const dropper=`<g transform="rotate(-79)">${round(-12,-181,24,82,'#25796d',12)}<path d="M-8 -114h16v80L0 0 -8 -34Z" fill="#c4f4f5" stroke="#426e76" stroke-width="2"/>${round(-5,-94,10,62,'#72b9ce')}</g>`;
+const zone=(x,y,w,h,t)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="17" stroke="#1d7766" stroke-dasharray="6 5" stroke-width="2.5" fill="#ffffff1c"/>${label(x,y+h/2+21,t)}`;
+const grid=`<defs>
+ <linearGradient id="ki-china"><stop stop-color="#e3d3af"/><stop offset=".26" stop-color="#fffef3"/><stop offset=".77" stop-color="#e4d9bf"/><stop offset="1" stop-color="#c3ad83"/></linearGradient>
+ <linearGradient id="ki-inner" x2="0" y2="1"><stop stop-color="#9c845e"/><stop offset="1" stop-color="#f6edd9"/></linearGradient>
+ <linearGradient id="ki-metal" x2="0" y2="1"><stop stop-color="#405459"/><stop offset=".45" stop-color="#eeffff"/><stop offset="1" stop-color="#5c6c70"/></linearGradient>
+ <linearGradient id="ki-glass"><stop stop-color="#a9dbdf"/><stop offset=".25" stop-color="#fff" stop-opacity=".55"/><stop offset=".75" stop-color="#c9edf0" stop-opacity=".6"/><stop offset="1" stop-color="#81bbc0"/></linearGradient>
+ <radialGradient id="ki-green"><stop stop-color="#e3eb91"/><stop offset="1" stop-color="#a9bf34"/></radialGradient>
+ <pattern id="ki-cloth" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="white"/><path d="M0 0V6H6" fill="none" stroke="#a3bab6"/></pattern>
+ </defs>`;
+const targets={
+ fruit:[106,121,342,178,114,55],pour:[103,149,342,178,120,65],cloth:[98,158,356,56,108,57],
+ filter:[111,146,356,56,110,62],aim:[196,132,355,51,75,35],blot:[166,146,368,208,102,56],
+ wash:[166,146,368,209,69,54],paper:[166,146,368,207,104,68]
+};
+function scene(t){
+ let body='',obj='',n=i===1?0:i===2?1:i===3?2:3;
+ if(t==='start'){
+ body=[()=>group(263,146,`<g transform="scale(1.85)">${fruit()}</g>`),()=>bowl(0,260,141,1.25),()=>bowl(1,260,141,1.25),()=>bowl(2,260,141,1.25),()=>bowl(3,260,141,1.25),()=>tube(260,0),()=>tube(260,1),()=>tube(260,1),()=>ring(315,170),()=>ring(315,170)][i]();
+ }else if(t==='fruit'||t==='pour'){
+ body=bowl(t==='fruit'?-1:n)+zone(342,178,219,92,'');obj=t==='fruit'?group(106,121,fruit(),'tool')+label(106,210,'¼ 顆奇異果'):'<g id="ki-tool">'+cylinder(103,r.ml/2)+'</g>'+label(103,301,r.ml/2+' mL');
+ }else if(t==='pound'){
+ body=bowl(i===1?0:i,260,197,1.02)+group(260,0,`<g transform="rotate(-14 0 155)"><path d="M-21 36Q0 15 21 36L30 145Q0 179 -30 145Z" fill="url(#ki-china)" stroke="#ab9367" stroke-width="2"/><ellipse cy="36" rx="21" ry="8" fill="#fff9dd"/></g>`,'tool')+label(88,90,'↑  ↓','#257761',30)+label(89,119,'上下搗壓');
+ }else if(t==='measure'){
+ body=cylinder(245,r.ml/2)+label(405,116,i===2?'溶液一':'溶液二')+label(405,151,r.ml/2+' mL','#116451',25).replace('<text','<text id="ki-read"');
+ }else if(['cloth','filter','keep'].includes(t)){
+ body=funnel(['cloth','filter','keep'].indexOf(t));
+ if(t==='keep')body+=label(132,58,'① 紗布上的果渣')+label(132,224,'② 試管中的濾液')+'<path d="M220 52H294 M220 218H318" stroke="#4b7263" stroke-dasharray="5 3" stroke-width="2"/>';
+ else {body+=zone(356,56,223,90,'');obj=t==='cloth'?group(98,158,round(-72,-45,144,90,'url(#ki-cloth)',4),'tool')+label(98,238,'雙層紗布'):'<g id="ki-tool">'+bowl(3,111,146,.74)+'</g>'}
+ }else if(t==='aim'||t==='drip'){
+ body=tube(355,t==='aim'?0:r.progress/100);
+ obj=group(t==='aim'?196:r.right?406:304,t==='aim'?132:51,dropper,'tool');
+ if(t==='aim')body+=zone(355,51,150,53,'管口');
+ else body+=label(115,154,'按住膠頭','#185948',19)+'<path d="M130 124L'+(r.right?258:161)+' 42" stroke="#2d7669" stroke-width="2"/><circle id="ki-drop" cx="'+(r.right?398:312)+'" cy="65" r="6" fill="#1d9ab9" opacity="0"/>';
+ }else if(t==='wait')body=tube(260,1);
+ else if(t==='find'){
+ $('view').innerHTML=`<div id="ki-photo" tabindex="0" role="group" aria-label="點選棉絮，或按方向鍵移動游標"><img alt="教材中靜置後的試管" src="${IMG.st6}" draggable="false"><i id="ki-mark" hidden></i></div>`;return
+ }else if(t==='wind'){
+ body=tube(260,1)+'<circle cx="260" cy="180" r="70" stroke="#1c7260" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'+ring(260,180,false);
+ }else {
+ const end=t==='dry'||t==='result',x=end?260:368;
+ if(t==='wash')body=group(368,0,'<path d="M-75 126V260H75V126" fill="url(#ki-glass)" stroke="#497680" stroke-width="3"/><path d="M-70 178V255H70V178Z" fill="#81c2d6aa"/>'+label(0,294,'冷凍過的 95% 酒精'));
+ else body=shadow(x,258,114)+round(x-116,end?76:138,232,end?170:124,t==='blot'?'#fff':'#1c2627',5)+label(x,295,t==='blot'?'濾紙':'黑色紙');
+ if(!end) obj=ring(166,146);
+ else body+=group(260,161,`<g transform="scale(1.65)">${t==='dry'?'<ellipse rx="49" ry="22" fill="#bad7ce47"/>':''}${floss()}</g>`);
+ }
+ $('view').innerHTML=`<svg id="ki-svg" viewBox="0 0 520 320" aria-label="${steps[i][2]}操作示意圖">${grid}${body}${obj}</svg>`;
+}
+
+
+let perform;
+function wire(){
+ const svg=$('svg'),controls=$('controls'),key=token,tool=$('tool'),valid=()=>key===token&&current()&&!ST.done&&!el('play').classList.contains('hidden');
+ const live=f=>(...a)=>{if(valid())f(...a)};
+ const set=(name,fn,hide=false)=>{button(name,hide);perform=live(fn)};
+ const choose=(arr,fn)=>{
+ controls.innerHTML=arr.map((v,j)=>`<button data-ki-answer="${j}">${v}</button>`).join('');
+ controls.querySelectorAll('button').forEach((b,j)=>b.onclick=live(()=>fn(j)));
+ };
+ const inside=(x,y,cx,cy,wx,wy)=>Math.abs(x-cx)<=wx&&Math.abs(y-cy)<=wy;
+ const point=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return [p.x,p.y]};
+ function pointer(down,move=()=>{},up=()=>{},cancel=()=>{}){
+ svg.onpointerdown=live(e=>{
+ if(!e.isPrimary||e.button)return;
+ const [x,y]=point(e);drag={x,y,id:e.pointerId};
+ if(down(x,y,e)===false||!valid()){drag=null;return}
+ svg.setPointerCapture(e.pointerId)
+ });
+ svg.onpointermove=live(e=>{if(drag?.id===e.pointerId)move(...point(e))});
+ svg.onpointerup=live(e=>{if(drag?.id===e.pointerId){up(...point(e));drag=null}});
+ svg.onpointercancel=live(()=>{drag=null;cancel()})
+ }
+ say('操作示意圖可拖曳，也可使用按鈕。');
+ if(targets[task]){
+ const [sx,sy,tx,ty,w,h]=targets[task],orig=tool.getAttribute('transform')||'';
+ let held=false;
+ const translate=(x,y)=>tool.setAttribute('transform','translate('+(x-sx)+' '+(y-sy)+') '+orig);
+ const reset=()=>{held=false;translate(sx,sy);tool.classList.remove('held')};
+ function drop(x,y){
+ if(r.progress===1&&task==='wash'&&y<143){advance();return}
+ if(!inside(x,y,tx,ty,w,h)){reset();say('還沒到達操作位置。把器材移到目標區域再放開。','warn');return}
+ if(task==='aim'){
+ attempt();if(Math.abs(x-tx)<30){reset();wrong('從中央滴下容易擾動液層。請改變滴管尖端的位置。');return}
+ r.right=x>tx;
+ }
+ if(task==='wash'){
+ r.progress=1;change();render(i);return
+ }
+ advance()
+ }
+ if(task==='wash'&&r.progress===1){
+ translate(tx,ty);say('已輕洗。向上提起接種環，讓樣品離開清洗液。');set('提起接種環',advance);
+ pointer((x,y)=>inside(x,y,tx,ty,132,88),(x,y)=>translate(tx,Math.max(64,Math.min(ty,y))),(_,y)=>y<150?advance():translate(tx,ty),()=>translate(tx,ty));return
+ }
+ if(task==='aim'){
+ choose(['左側管壁','管口中央','右側管壁'],j=>drop(tx+(j-1)*51,ty));set('',()=>{},true);say('選定滴管尖端的位置。')
+ }else set(({fruit:'放入研缽',pour:'倒入研缽',cloth:'鋪上紗布',filter:'倒入漏斗',blot:'吸去液體',wash:'浸入輕洗'})[task],()=>drop(tx,ty));
+ pointer((x,y,e)=>{
+ if(inside(x,y,tx,ty,w,h)&&(held||task==='aim')){drop(x,y);return false}
+ if(!tool.contains(e.target)&&!inside(x,y,sx,sy,85,64)){say('先抓取左側的器材或材料，再移到右側。');return false}
+ tool.classList.add('held')
+ },(x,y)=>{if(Math.hypot(x-drag.x,y-drag.y)>5){drag.moved=true;translate(x,y)}},(x,y)=>{
+ if(drag.moved)drop(x,y);else{held=true;say('已拿起。接著點選要放置的位置。')}
+ },reset);
+ }else if(task==='pound'){
+ const base=tool.getAttribute('transform'),move=y=>tool.setAttribute('transform','translate(0 '+y+') '+base);
+ const update=()=>{controls.innerHTML=`<progress value="${r.progress}" max="3"></progress><b>${r.progress} / 3 次</b>`;say('模擬搗爛 '+(i===1?'1':'3')+' 分鐘。三次拖曳代表整段操作。')};
+ const press=()=>{if(++r.progress>=3){advance();return}change();update()};
+ update();set('搗壓一次',()=>{move(49);setTimeout(live(()=>move(0)),170);press()});
+ pointer((x,y)=>inside(x,y,237,110,114,115),(x,y)=>{
+ const dy=Math.max(0,Math.min(52,y-drag.y));move(dy);
+ if(dy<13)drag.pressed=false;
+ if(dy>=37&&!drag.pressed){drag.pressed=true;press()}
+ },()=>move(0),()=>move(0));
+ }else if(task==='measure'){
+ controls.innerHTML='<div class="ki-scale"><button id="ki-minus" aria-label="減少半毫升">−</button><input aria-label="量筒液面" id="ki-range" type="range" min="0" max="20" step="1"><button id="ki-plus" aria-label="增加半毫升">＋</button></div><b id="ki-ml"></b>';
+ function level(n){
+ r.ml=Math.max(0,Math.min(20,n));const y=248-r.ml*10.5;
+ $('volume').setAttribute('y',y);$('volume').setAttribute('height',248-y);
+ $('level').setAttribute('transform','translate(0 '+y+')');$('range').value=r.ml;
+ $('read').textContent=$('ml').textContent=r.ml/2+' mL';$('range').setAttribute('aria-valuetext',$('ml').textContent);change()
+ }
+ level(r.ml);$('range').oninput=e=>level(+e.target.value);$('minus').onclick=()=>level(r.ml-1);$('plus').onclick=()=>level(r.ml+1);
+ const read=(_,y)=>level(Math.round((248-y)/10.5));
+ pointer((x,y)=>x>150&&x<340?read(x,y):false,read);
+ say(i===2?'步驟 3 的第一份溶液，請量出一組所需的體積。':'這次溶液用量較少，課本允許一段範圍。');
+ set('確認體積',()=>{
+ if(!r.ml){say('量筒中還沒有液體。','warn');return}
+ attempt();if(i===2?r.ml!==20:r.ml<4||r.ml>6){wrong('目前為 '+r.ml/2+' mL，'+(i===2?'還不夠。':r.ml<4?'用量偏少。':'用量偏多。')+'請再讀一次第 107 頁步驟 3。','D5');return}
+ advance()
+ })
+ }else if(task==='keep'){
+ const keep=j=>{attempt();if(j===0){wrong('紗布攔下的是較大的果渣。想想看，含有 DNA 的液體流到哪裡了？');return}advance()};
+ choose(['保留果渣','保留濾液'],keep);set('',()=>{},true);say('點選圖中要帶往下一步的部分，或用上方按鈕選擇。');
+ pointer((x,y)=>{if(x>45&&x<465&&(y<112||y>164))keep(y<112?0:1);return false});
+ }else if(task==='drip'||task==='wait'||task==='dry'){
+ const drip=task==='drip',duration=drip?2100:task==='wait'?2500:1600;
+ let running=false;
+ controls.innerHTML='<progress id="ki-meter" max="100"></progress><b id="ki-time"></b>';
+ const update=()=>{const p=r.progress;$('meter').value=p;$('time').textContent=drip?(p/20).toFixed(1)+' / 5 mL':task==='wait'?Math.floor(p*3/60)+' 分 '+(p*3%60)+' 秒':p+'%';
+ if(drip){$('fluid').setAttribute('d',`M-49 ${183-p*.9}H49V183q-49 13 -98 0Z`);$('drop').setAttribute('cy',65+(p*7)%Math.max(14,115-p*.9))}
+ };
+ update();say(drip?'按住膠頭分次緩加，也可按下方按鈕模擬緩滴。':'按下按鈕後自動快轉。');
+ function pause(){clearInterval(timer);running=false;if(drip)$('drop').setAttribute('opacity',0);change()}
+ function start(){
+ if(running)return;
+ running=true;if(drip)$('drop').setAttribute('opacity',1);
+ timer=setInterval(()=>{if(!valid()){clearInterval(timer);return}
+ r.progress=Math.min(100,r.progress+2);update();
+ if(r.progress>=100){pause();advance()}
+ },duration/50)
+ }
+ set(drip?'模擬緩滴':task==='wait'?'靜置 5 分鐘':'等待乾燥',start);
+ if(drip)pointer((x,y,e)=>{if(tool.contains(e.target)||inside(x,y,r.right?262:165,27,62,36)){start();return true}return false},()=>{},pause,pause)
+ }else if(task==='find'){
+ let pos=null;
+ const mark=(x,y)=>{pos=[Math.max(0,Math.min(1,x)),Math.max(0,Math.min(1,y))];$('mark').hidden=false;$('mark').style.left=pos[0]*100+'%';$('mark').style.top=pos[1]*100+'%';say('已圈選。可以重新點選，或確認位置。')};
+ $('photo').onclick=e=>{const a=$('photo').getBoundingClientRect();mark((e.clientX-a.left)/a.width,(e.clientY-a.top)/a.height)};
+ $('photo').onkeydown=e=>{let j=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(j>=0){e.preventDefault();mark((pos?.[0]??.5)+[-.03,.03,0,0][j],(pos?.[1]??.5)+[0,0,-.03,.03][j])}else if(e.key==='Enter')perform()};
+ say('點選教材圖，或用方向鍵移動觀察圈。');
+ set('確認位置',()=>{
+ if(!pos){say('先在圖中指出白色棉絮。','warn');return}
+ attempt();const [x,y]=pos;
+ if(((x-.56)/.137)**2+((y-.456)/.133)**2>1&&!(x>.58&&x<.71&&y>.333&&y<.42)){wrong('再觀察一次，避開液面反光和下方的綠色濾液。');return}
+ advance()
+ })
+ }else if(task==='wind'){
+ let angle=r.progress*Math.PI/50;
+ const paint=()=>{
+ tool.setAttribute('transform',`translate(260 180) rotate(${angle*180/Math.PI})`);
+ controls.innerHTML=`<progress value="${r.progress}" max="100"></progress><b>${r.progress}%</b>`};
+ function turn(delta){
+ angle+=delta;r.progress=Math.min(100,Math.floor(Math.abs(angle)*50/Math.PI+.001));
+ if(r.progress>=99){advance();return}paint();change()
+ }
+ paint();set('轉動 ¼ 圈',()=>turn((angle<0?-1:1)*Math.PI/2));
+ const polar=(x,y)=>Math.atan2(y-180,x-260);
+ pointer((x,y)=>{drag.last=polar(x,y);return Math.hypot(y-180,x-260)<140},(x,y)=>{
+ if(Math.hypot(y-180,x-260)<17)return;
+ const a=polar(x,y),delta=a-drag.last;drag.last=a;
+ turn(Math.atan2(Math.sin(delta),Math.cos(delta)))
+ });
+ }
+}
+return {current,mount,restore,saveWork,stop,check,summary,report,details};
+})();
+
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||typeof r!=='object'||Array.isArray(r))return null;const o={idx:Number.isInteger(r.idx)?Math.max(0,Math.min(STAGES.length-1,r.idx)):0,who:{n:'',c:'',s:''},t0:Number.isFinite(r.t0)?r.t0:0,done:r.done===true};for(const key of ['tries','errors','attempts','passed','revealed','drafts','skipped','firstPass','firstPassTries','firstTries','firstRevealed','firstReveal']){o[key]={};if(!r[key]||typeof r[key]!=='object'||Array.isArray(r[key]))continue;for(const [i,v] of Object.entries(r[key])){if(!/^\d+$/.test(i)||+i>=STAGES.length)continue;if(key==='drafts'){if(v&&typeof v==='object'&&!Array.isArray(v)){const d={};for(const k of ['place','fillv','matchv','gridv','tfv','mtxv','quizv','calcVals','calcRev','calcWrong','bRev','bWrong'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))d[k]={...v[k]};for(const k of ['pick','seqv','LOCK','fill'])if(Array.isArray(v[k]))d[k]=v[k].slice(0,200);for(const k of ['bStep','calcStep','hotStep'])if(Number.isInteger(v[k])&&v[k]>=0)d[k]=Math.min(v[k],Math.max(0,(STAGES[i].steps?.length||1)-1));for(const k of ['dragDone','dragRev'])d[k]=v[k]===true;o[key][i]=d;}}else if(['passed','revealed','skipped','firstRevealed','firstReveal'].includes(key)){if(v===true)o[key][i]=true;}else if(Number.isInteger(v)&&v>=0&&v<100000)o[key][i]=v;}}o.tags={};if(r.tags&&typeof r.tags==='object')for(const [k,v] of Object.entries(r.tags))if(TAGS[k]&&Number.isInteger(v)&&v>=0)o.tags[k]=v;return o;}catch{return null;}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||typeof r!=='object'||Array.isArray(r))return null;const o={idx:Number.isInteger(r.idx)?Math.max(0,Math.min(STAGES.length-1,r.idx)):0,who:{n:'',c:'',s:''},t0:Number.isFinite(r.t0)?r.t0:0,done:r.done===true};for(const key of ['tries','errors','attempts','passed','revealed','drafts','skipped','firstPass','firstPassTries','firstTries','firstRevealed','firstReveal']){o[key]={};if(!r[key]||typeof r[key]!=='object'||Array.isArray(r[key]))continue;for(const [i,v] of Object.entries(r[key])){if(!/^\d+$/.test(i)||+i>=STAGES.length)continue;if(STAGES[i].kind==='kiwi'&&r.drafts?.[i]?.kiwi?.v!==1)continue;if(key==='drafts'){if(STAGES[i].kind==='kiwi'){o.drafts[i]={kiwi:kiwi.restore(v.kiwi)};continue}if(v&&typeof v==='object'&&!Array.isArray(v)){const d={};for(const k of ['place','fillv','matchv','gridv','tfv','mtxv','quizv','calcVals','calcRev','calcWrong','bRev','bWrong'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))d[k]={...v[k]};for(const k of ['pick','seqv','LOCK','fill'])if(Array.isArray(v[k]))d[k]=v[k].slice(0,200);for(const k of ['bStep','calcStep','hotStep'])if(Number.isInteger(v[k])&&v[k]>=0)d[k]=Math.min(v[k],Math.max(0,(STAGES[i].steps?.length||1)-1));for(const k of ['dragDone','dragRev'])d[k]=v[k]===true;o[key][i]=d;}}else if(['passed','revealed','skipped','firstRevealed','firstReveal'].includes(key)){if(v===true)o[key][i]=true;}else if(Number.isInteger(v)&&v>=0&&v<100000)o[key][i]=v;}}o.tags={};if(r.tags&&typeof r.tags==='object')for(const [k,v] of Object.entries(r.tags))if(TAGS[k]&&Number.isInteger(v)&&v>=0)o.tags[k]=v; const h=o.drafts[5]?.kiwi;if(!h||h.done!==10){delete o.passed[5];delete o.revealed[5];if(!h&&r.passed?.[5])o.done=false}return o;}catch{return null;}}
 
 
 /* ── 進度軌 ── */
@@ -1605,11 +2067,12 @@ function statusAt(i){
   if(ST.revealed?.[i])return 'revealed';
   if(ST.passed?.[i])return 'complete';
   const d=ST.drafts?.[i];
-  if((ST.tries?.[i]||0)>0||d&&(Object.keys(d.place||{}).length||(d.pick||[]).length||(d.fill||[]).some(v=>v>=0)))return 'draft';
+  if(d?.kiwi?.started||(ST.tries?.[i]||0)>0||d&&(Object.keys(d.place||{}).length||(d.pick||[]).length||(d.fill||[]).some(v=>v>=0)))return 'draft';
   return 'pending';
 }
 function captureDraft(){
   if(!currentRendered)return;
+  if(kiwi.current()){kiwi.saveWork();return}
   ST.drafts=ST.drafts||{};
   const pre=STAGES[ST.idx].pre||{};const pl={};for(const k in place)if(!(k in pre))pl[k]=place[k];
   ST.drafts[ST.idx]={place:pl,pick:[...pick],fill:[...fillv]};
@@ -1738,7 +2201,7 @@ function show(i){
   if(!Number.isInteger(i)||i<0||i>=STAGES.length)return;
   captureDraft();
   if(ST.done){el('done').classList.add('hidden');el('play').classList.remove('hidden');el('bar').classList.remove('hidden');}
-  currentRendered=false;
+  kiwi.stop();currentRendered=false;
   ST.idx=i;ST.done=false;place={...(STAGES[i].pre||{})};sel=null;pick.clear();answered=false;fillv=(STAGES[i].blanks||[]).map(()=>-1);
   const s=STAGES[i];
   el('check-btn').classList.remove('hidden');el('next-btn').classList.add('hidden');el('skip-btn').classList.remove('hidden');
@@ -1746,8 +2209,9 @@ function show(i){
   el('prev-btn').disabled=i===0;
   el('skip-btn').textContent=i===STAGES.length-1?'跳過／看診斷卡':'跳過／下一題 →';
   el('stagecard').classList.remove('zoomed');el('board-zoom').textContent='放大操作圖';el('board-zoom').setAttribute('aria-pressed','false');
-  renderPanel(s);renderBoard(s);
+  el('check-btn').textContent='檢查答案';renderPanel(s);renderBoard(s);
   const d=ST.drafts?.[i];
+  if(s.kind==='kiwi'){kiwi.mount(d?.kiwi);currentRendered=true;kiwi.saveWork();drawTrack();window.scrollTo(0,0);return;}
   if(d){
     if(s.kind==='drag'){
       const validSlots=new Set(s.slots.map(x=>x.id)),validPieces=new Set(s.pieces.map(x=>x.id));
@@ -1826,7 +2290,7 @@ function finish(){
   const pending=STAGES.length-Object.keys(passed).filter(i=>passed[i]).length,w=ST.who||{};
   const rows=STAGES.map((s,i)=>{
     const st=statusAt(i),label={pending:'未作答',draft:'作答中',complete:'已完成',revealed:'看過答案'}[st];
-    return `<div class="row ${st}"><span class="i">${String(i+1).padStart(2,'0')}</span><span>${esc(s.t)}</span><span class="m">${label}${tr[i]?' · '+tr[i]+' 次':''}</span></div>`;
+    return `<div class="row ${st}"><span class="i">${String(i+1).padStart(2,'0')}</span><span>${esc(s.t)}</span><span class="m">${label}${s.kind==='kiwi'?' · '+kiwi.summary():tr[i]?' · '+tr[i]+' 次':''}</span></div>`;
   }).join('');
   const mk=Object.keys(ST.tags||{}).sort((a,b)=>ST.tags[b]-ST.tags[a]);
   const miss=mk.length?mk.map(k=>`<div class="mi"><b>${esc(TAGS[k][0])}　<span>觸發 ${ST.tags[k]} 次</span></b>${esc(TAGS[k][1])}<br><span>回頭看：${esc(TAGS[k][2])}</span></div>`).join('')
@@ -1839,7 +2303,7 @@ function finish(){
       <div class="stat"><div class="v" style="color:var(--no)">${hard}</div><div class="l">試了 3 次以上</div></div>
       <div class="stat"><div class="v" style="color:var(--g1)">${Object.keys(rv).length}</div><div class="l">看過答案</div></div>
       <div class="stat"><div class="v">${pending}</div><div class="l">未完成</div></div></div>
-    <h3 class="sec">逐關紀錄</h3><div class="rows">${rows}</div>
+    <h3 class="sec">逐關紀錄</h3><div class="rows">${rows}</div>${kiwi.details()}
     <h3 class="sec">需要回頭補的觀念</h3><div class="miss">${miss}</div>
     <div class="report-actions"><span class="barmsg">可截圖診斷卡交給老師。</span>
       <button class="btn ghost" id="relearn">回圖解教學</button>
@@ -1881,8 +2345,8 @@ el('reset-btn').onclick=()=>{if(answered)return;place={...(STAGES[ST.idx].pre||{
 el('prev-btn').onclick=()=>show(ST.idx-1);
 el('skip-btn').onclick=()=>ST.idx+1<STAGES.length?show(ST.idx+1):finish();
 el('next-btn').onclick=()=>ST.idx+1<STAGES.length?show(ST.idx+1):finish();
-el('finish-btn').onclick=finish;
-el('finish-top').onclick=finish;
+el('finish-btn').onclick=()=>finish();
+el('finish-top').onclick=()=>finish();
 el('board-zoom').onclick=()=>{const zoomed=el('stagecard').classList.toggle('zoomed');el('board-zoom').textContent=zoomed?'縮小操作圖':'放大操作圖';el('board-zoom').setAttribute('aria-pressed',String(zoomed));};
 el('q-jump').onchange=e=>show(+e.target.value);
 const B=el('board');
@@ -1972,7 +2436,7 @@ el('header-show').onclick=()=>editionShow(true);el('go-show').onclick=()=>editio
 el('learn-fullscreen').onclick=async()=>{const stage=el('learn-stage');if(document.fullscreenElement===stage||stage.classList.contains('presentation-fallback')){exitPresentation();return}try{await stage.requestFullscreen()}catch{stage.classList.add('presentation-fallback');el('learn-fullscreen').setAttribute('aria-pressed','true')}};el('fs-exit').onclick=exitPresentation;
 document.addEventListener('keydown',e=>{if(activeLightbox||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,[contenteditable],[role=tab],.read-lesson-pane'))return;const fallback=el('learn-stage').classList.contains('presentation-fallback');if(fallback&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();exitPresentation();return}if(fallback){if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(LI<LEARN.length-1)showLearn(LI+1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(LI>0)showLearn(LI-1)}}},true);
 el('learn-stage').addEventListener('contextmenu',e=>{if(el('learn-stage').classList.contains('presentation-fallback')){e.preventDefault();if(LI<LEARN.length-1)showLearn(LI+1)}});
-function downloadRecord(){editionDraft();const lines=[CHAPTER.name+'｜學習紀錄',new Date().toLocaleString('zh-TW'),`已瀏覽 ${prefs.visited.length} / ${LEARN.length} 張圖解（不代表精熟）`,'','【互動練習】'];STAGES.forEach((s,i)=>lines.push(`${i+1}. ${s.t}：${ST.revealed?.[i]?'看過答案':ST.passed?.[i]?'自行答對':'待完成'}；有效提交 ${ST.attempts?.[i]||0} 次，答錯 ${ST.errors?.[i]||0} 次`));lines.push('','【我的筆記】');LEARN.forEach((l,i)=>{if(prefs.notes[lessonIds[i]])lines.push(`${i+1}. ${l.t}`,prefs.notes[lessonIds[i]],'')});const u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=CHAPTER.name+'_學習紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};el('export-record').onclick=downloadRecord;
+function downloadRecord(){editionDraft();const lines=[CHAPTER.name+'｜學習紀錄',new Date().toLocaleString('zh-TW'),`已瀏覽 ${prefs.visited.length} / ${LEARN.length} 張圖解（不代表精熟）`,'','【互動練習】'];STAGES.forEach((s,i)=>lines.push(`${i+1}. ${s.t}：${ST.revealed?.[i]?'看過答案':ST.passed?.[i]?'自行答對':'待完成'}；有效提交 ${ST.attempts?.[i]||0} 次，答錯 ${ST.errors?.[i]||0} 次`));lines.push(...kiwi.report());lines.push('','【我的筆記】');LEARN.forEach((l,i)=>{if(prefs.notes[lessonIds[i]])lines.push(`${i+1}. ${l.t}`,prefs.notes[lessonIds[i]],'')});const u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=CHAPTER.name+'_學習紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};el('export-record').onclick=downloadRecord;
 const baseFinish=finish;finish=function(){baseFinish();el('intro').classList.add('hidden');el('learn').classList.add('hidden');el('topbar').classList.add('hidden');el('done').querySelector('.who')?.replaceChildren(document.createTextNode(new Date().toLocaleDateString('zh-TW')+' · 本機學習紀錄'));const acts=document.createElement('div');acts.className='report-actions';for(const [text,action] of [['匯出學習紀錄',downloadRecord],['列印／另存 PDF',()=>window.print()],['回到首頁',goHome]]){const b=document.createElement('button');b.className='btn ghost';b.textContent=text;b.onclick=action;acts.append(b)}el('done').prepend(acts);};
 const sizeObserver=new ResizeObserver(syncEditionSize);[document.querySelector('.site-head'),el('topbar'),el('bar')].forEach(n=>sizeObserver.observe(n));
 function syncEditionSize(){const r=document.documentElement;for(const [name,node] of [['--site-head-height',document.querySelector('.site-head')],['--quiz-top-height',el('topbar')],['--quiz-footer-height',el('bar')]])r.style.setProperty(name,Math.ceil(node.getBoundingClientRect().height)+'px');r.style.setProperty('--quiz-work-height',Math.max(200,innerHeight-document.querySelector('.site-head').offsetHeight-el('topbar').offsetHeight-el('bar').offsetHeight-20)+'px');}
@@ -1989,7 +2453,7 @@ function boardAccess(){B.querySelectorAll('.slotg').forEach(slot=>{slot.setAttri
 new MutationObserver(boardAccess).observe(B,{childList:true});boardAccess();
 // Count valid submissions independently of the original engine's historical tries encoding.
 function trackedSubmission(fn){return function(...args){const i=ST.idx,before={tries:ST.tries[i]||0,errors:ST.errors?.[i]||0,answered,drag:typeof dragDone!=='undefined'?dragDone:false,build:typeof bStep==='number'?bStep:0,calc:typeof calcStep==='number'?calcStep:0};const result=fn(...args);if((ST.tries[i]||0)!==before.tries||(ST.errors?.[i]||0)!==before.errors||answered!==before.answered||(typeof dragDone!=='undefined'?dragDone:false)!==before.drag||(typeof bStep==='number'?bStep:0)!==before.build||(typeof calcStep==='number'?calcStep:0)!==before.calc){ST.attempts=ST.attempts||{};ST.attempts[i]=(ST.attempts[i]||0)+1;save();}return result;}}
-const originalEditionCheck=check;check=function(){if(STAGES[ST.idx].kind==='build')return originalEditionCheck();return trackedSubmission(originalEditionCheck)();};el('check-btn').onclick=check;
+const originalEditionCheck=check;check=function(){if(kiwi.current())return kiwi.check();if(STAGES[ST.idx].kind==='build')return originalEditionCheck();return trackedSubmission(originalEditionCheck)();};el('check-btn').onclick=check;
 if(typeof checkBuild==='function')checkBuild=trackedSubmission(checkBuild);
 if(typeof checkCalcStep==='function')checkCalcStep=trackedSubmission(checkCalcStep);
 
