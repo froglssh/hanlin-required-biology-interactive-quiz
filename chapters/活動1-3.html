@@ -1675,6 +1675,55 @@ document.addEventListener('keydown',e=>{
 <script>
 const el=id=>document.getElementById(id);
 
+STAGES[6] = {
+  g:'g2', t:'洋蔥根尖分生區之取材定位', sub:'課本 P56：實驗材料取材原則與分區（互動定位）。',
+  kind:'drag', q:'觀察有絲分裂時為何只剪取根尖末端 1～2 mm，而不切取 1 cm？請把 4 個根尖區域標籤拖回左側示意圖的正確位置。',
+  hint:'由最尖端往上依序為保護用的根冠 → 分裂旺盛的分生區（1～2 mm）→ 伸長區 → 長出根毛的成熟區。托盤有 1 張誘答卡。',
+  note:'4 個空格、5 張標籤', sceneH:370,
+  scene:()=>`<rect width="600" height="370" fill="#FAF7F0"/>
+    <!-- 根尖縱切簡圖（左側） -->
+    <path d="M90,26 L90,248 Q90,328 135,346 Q180,328 180,248 L180,26 Z" fill="#F4EAD5" stroke="#8C6D46" stroke-width="2"/>
+    <!-- 成熟區根毛 -->
+    <path d="M90,62 L62,56 M90,94 L58,92 M180,74 L210,68 M180,108 L212,110" stroke="#8C6D46" stroke-width="2" stroke-linecap="round"/>
+    <!-- 區隔線 -->
+    <line x1="90" y1="128" x2="180" y2="128" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <line x1="90" y1="210" x2="180" y2="210" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <line x1="90" y1="292" x2="180" y2="292" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <!-- 1-2 mm 標尺 -->
+    <path d="M52,212 L52,344 M46,212 L58,212 M46,344 L58,344" stroke="#1E523E" stroke-width="2"/>
+    <text x="30" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#1E523E" transform="rotate(-90 30 278)">1～2 mm</text>
+    <!-- 連線至右側標籤框 -->
+    <line x1="180" y1="78" x2="236" y2="56" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="168" x2="236" y2="144" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="250" x2="236" y2="232" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="318" x2="236" y2="320" stroke="#8C7E6A" stroke-width="1.5"/>`,
+  slots:[
+    S('z4',410,56,344,58,'z4'),
+    S('z3',410,144,344,58,'z3'),
+    S('z2',410,232,344,58,'z2'),
+    S('z1',410,320,344,58,'z1')
+  ],
+  pieces:[
+    LBL('mat','成熟區（具根毛，細胞停止分裂）',334,52,14),
+    LBL('elo','伸長區（細胞延長，停止分裂）',334,52,14),
+    LBL('mer','分生區（1～2 mm，細胞分裂旺盛）',334,52,14),
+    LBL('cap','根冠（保護根尖，不進行分裂）',334,52,14),
+    LBL('bad','1 cm 區（含大量分裂旺盛細胞）',334,52,14)
+  ],
+  sol:{z4:'mat',z3:'elo',z2:'mer',z1:'cap'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<4)return{ok:false,msg:'4 個區域都要放入標籤。',tags:[]};
+    if(v.some(p=>p.id==='bad'))return{ok:false,msg:'切取 1 cm 會混入大量已停止分裂的伸長區與成熟區細胞，因此只取末端 1～2 mm 的分生區！',tags:['M11']};
+    if(m.z1.id!=='cap'||m.z2.id!=='mer'||m.z3.id!=='elo'||m.z4.id!=='mat'){
+      return{ok:false,msg:'位置順序不對：由最尖端往上依序為「根冠 → 分生區（1～2 mm）→ 伸長區 → 成熟區（具根毛）」。',tags:['M11']};
+    }
+    return{ok:true};
+  },
+  why:'根尖由先端依序為根冠、分生區、伸長區、成熟區。只有分生區細胞維持旺盛分裂活性，且範圍僅約 1～2 mm；若剪取過長（如 1 cm），大部分材料將是已經停止分裂的伸長區或成熟區細胞，視野中將難以找到分裂期細胞！'
+};
+
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
   if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {

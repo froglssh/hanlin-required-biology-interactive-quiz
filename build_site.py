@@ -473,7 +473,178 @@ def upgrade_fonts_and_scales(txt: str) -> tuple[str, dict]:
     return txt, stats
 
 
-def compute_old_to_new_map(txt: str) -> dict[int, int]:
+CONVERTED_STAGE_INDICES = {
+    "活動1-1": {1, 6},
+    "活動1-3": {6},
+    "活動2-1": {5},
+}
+
+
+def make_converted_stages_js(ch_id: str) -> str:
+    """將指定章節的非拖曳實驗題改寫為互動拖曳題（kind:'drag'）。"""
+    if ch_id == "活動1-1":
+        return """
+STAGES[1] = {
+  g:'g1', t:'切出一片好切片', sub:'實驗一：徒手切片觀察軟木栓（課本 P41–P42）。',
+  kind:'drag', q:'把實驗一的 6 項操作與敘述拖進「✓ 正確做法」或「✕ 錯誤迷思」欄位。',
+  hint:'切片要薄才透光；柔軟材料可用白蘿蔔夾或雙刀片；軟木栓是死細胞。',
+  note:'6 個空格、6 張卡片', sceneH:368,
+  preRefs:[R('c_cut','課本 P41 步驟 4　切片'),R('c_mount','課本 P41 步驟 6　製片')],
+  scene:()=>`<rect width="600" height="368" fill="#FAF7F0"/>
+    <rect x="8" y="8" width="288" height="352" rx="12" fill="#E9F2E0" stroke="#4A7C3A" stroke-width="1.5"/>
+    <text x="152" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#2D5A27">✓ 正確做法</text>
+    <rect x="304" y="8" width="288" height="352" rx="12" fill="#FCECE9" stroke="#C04B3A" stroke-width="1.5"/>
+    <text x="448" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#9E3122">✕ 錯誤迷思</text>`,
+  slots:[
+    S('t1',152,96,266,64,'t'), S('t2',152,188,266,64,'t'), S('t3',152,280,266,64,'t'),
+    S('f1',448,96,266,64,'f'), S('f2',448,188,266,64,'f'), S('f3',448,280,266,64,'f')
+  ],
+  pieces:[
+    LBL('ok1','刀片沾水斜切，均勻切出薄片',258,58,14),
+    LBL('ok2','挑選透光較佳的切片製片',258,58,14),
+    LBL('ok3','軟葉片用白蘿蔔夾或雙刀片切',258,58,14),
+    LBL('no1','切片越厚細胞越完整越清楚',258,58,14),
+    LBL('no2','出現氣泡直接換高倍鏡避開',258,58,14),
+    LBL('no3','高倍鏡下見軟木栓細胞核葉綠體',258,58,14)
+  ],
+  sol:{t1:'ok1',t2:'ok2',t3:'ok3',f1:'no1',f2:'no2',f3:'no3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<6)return{ok:false,msg:'6 張卡片都要放入欄位。',tags:[]};
+    const wT=['t1','t2','t3'].filter(k=>!m[k].id.startsWith('ok')).length;
+    const wF=['f1','f2','f3'].filter(k=>!m[k].id.startsWith('no')).length;
+    if(wT||wF)return{ok:false,msg:`有 ${wT+wF} 張放錯欄位：切片需薄才透光、氣泡要輕壓排出、軟木栓是無細胞核與葉綠體的死細胞。`,tags:['M2','M4','M14']};
+    return{ok:true};
+  },
+  why:'切片要薄才透光，所以挑透光較佳的切片；柔軟材料可用白蘿蔔夾或雙刀片。氣泡要用解剖針輕壓蓋玻片壓出。軟木栓是死細胞，只看得到一格格的細胞壁。',
+  refs:[R('c_radish','原始簡報第 13 張　以白蘿蔔塊夾起材料再切片'),R('c_blade','原始簡報第 14 張　2 片刀片黏起再切片')]
+};
+STAGES[6] = {
+  g:'g2', t:'水蘊草葉綠體流動觀察', sub:'實驗二：課本 P43 水蘊草葉片觀察。',
+  kind:'drag', q:'將水蘊草葉片置於複式顯微鏡下觀察，看見葉綠體沿細胞壁順時針流動。把正確結論拖到右側對應格。',
+  hint:'葉綠體無游動構造；複式顯微鏡相當於平面旋轉 180°；低溫會降低分子與酵素活性。托盤有 2 張誘答卡。',
+  note:'3 個空格、5 張卡片', sceneH:310,
+  scene:()=>`<rect width="600" height="310" fill="#FAF7F0"/>
+    ${[
+      ['葉綠體移動原因','#2E6A8A','#DCEBF2'],
+      ['鏡下順時針→實際','#2D6A4F','#E2F0E8'],
+      ['0°C 冰水流速變化','#7A4B2A','#F6EAE0']
+    ].map(([lab,c,bg],i)=>`<rect x="10" y="${18+i*96}" width="176" height="74" rx="10" fill="${bg}" stroke="${c}" stroke-width="1.5"/>
+      <text x="98" y="${61+i*96}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${lab}</text>
+      <path d="M192 ${55+i*96} L212 ${55+i*96}" stroke="#9C8F7A" stroke-width="2.5" marker-end="none"/>`).join('')}`,
+  slots:[S('s1',402,55,360,64,'s1'), S('s2',402,151,360,64,'s2'), S('s3',402,247,360,64,'s3')],
+  pieces:[
+    LBL('c1','無游動構造，隨細胞質流動被動運行',350,58,14),
+    LBL('c2','實際也是順時針（旋轉 180° 方向不變）',350,58,14),
+    LBL('c3','流速變慢甚至停止（低溫抑制活性）',350,58,14),
+    LBL('x1','葉綠體靠自身鞭毛主動游動',350,58,14),
+    LBL('x2','實際為逆時針（上下左右顛倒相反）',350,58,14)
+  ],
+  sol:{s1:'c1',s2:'c2',s3:'c3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<3)return{ok:false,msg:'3 個空格都要放入卡片。',tags:[]};
+    if(m.s1.id!=='c1'||m.s2.id!=='c2'||m.s3.id!=='c3')return{ok:false,msg:'位置或觀念有誤：葉綠體無鞭毛是被動隨胞質流動；平面旋轉 180° 順逆時針不變；低溫會減慢胞質流動。',tags:['M15']};
+    return{ok:true};
+  },
+  why:'葉綠體本身無鞭毛或纖毛，是藉由細胞骨架（微絲）與細胞質流動被動帶動。在顯微鏡下看到的順時針流動，因相當於平面旋轉 180°，圓周方向依然保持順時針！低溫會抑制酵素活化與分子運動，使胞質流動變慢甚至停止。',
+  refs:[R('tb40','課本 P43 實驗二 水蘊草')]
+};
+"""
+    if ch_id == "活動1-3":
+        return """
+STAGES[6] = {
+  g:'g2', t:'洋蔥根尖分生區之取材定位', sub:'課本 P56：實驗材料取材原則與分區（互動定位）。',
+  kind:'drag', q:'觀察有絲分裂時為何只剪取根尖末端 1～2 mm，而不切取 1 cm？請把 4 個根尖區域標籤拖回左側示意圖的正確位置。',
+  hint:'由最尖端往上依序為保護用的根冠 → 分裂旺盛的分生區（1～2 mm）→ 伸長區 → 長出根毛的成熟區。托盤有 1 張誘答卡。',
+  note:'4 個空格、5 張標籤', sceneH:370,
+  scene:()=>`<rect width="600" height="370" fill="#FAF7F0"/>
+    <!-- 根尖縱切簡圖（左側） -->
+    <path d="M90,26 L90,248 Q90,328 135,346 Q180,328 180,248 L180,26 Z" fill="#F4EAD5" stroke="#8C6D46" stroke-width="2"/>
+    <!-- 成熟區根毛 -->
+    <path d="M90,62 L62,56 M90,94 L58,92 M180,74 L210,68 M180,108 L212,110" stroke="#8C6D46" stroke-width="2" stroke-linecap="round"/>
+    <!-- 區隔線 -->
+    <line x1="90" y1="128" x2="180" y2="128" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <line x1="90" y1="210" x2="180" y2="210" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <line x1="90" y1="292" x2="180" y2="292" stroke="#B79E7B" stroke-dasharray="5 4"/>
+    <!-- 1-2 mm 標尺 -->
+    <path d="M52,212 L52,344 M46,212 L58,212 M46,344 L58,344" stroke="#1E523E" stroke-width="2"/>
+    <text x="30" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#1E523E" transform="rotate(-90 30 278)">1～2 mm</text>
+    <!-- 連線至右側標籤框 -->
+    <line x1="180" y1="78" x2="236" y2="56" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="168" x2="236" y2="144" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="250" x2="236" y2="232" stroke="#8C7E6A" stroke-width="1.5"/>
+    <line x1="180" y1="318" x2="236" y2="320" stroke="#8C7E6A" stroke-width="1.5"/>`,
+  slots:[
+    S('z4',410,56,344,58,'z4'),
+    S('z3',410,144,344,58,'z3'),
+    S('z2',410,232,344,58,'z2'),
+    S('z1',410,320,344,58,'z1')
+  ],
+  pieces:[
+    LBL('mat','成熟區（具根毛，細胞停止分裂）',334,52,14),
+    LBL('elo','伸長區（細胞延長，停止分裂）',334,52,14),
+    LBL('mer','分生區（1～2 mm，細胞分裂旺盛）',334,52,14),
+    LBL('cap','根冠（保護根尖，不進行分裂）',334,52,14),
+    LBL('bad','1 cm 區（含大量分裂旺盛細胞）',334,52,14)
+  ],
+  sol:{z4:'mat',z3:'elo',z2:'mer',z1:'cap'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<4)return{ok:false,msg:'4 個區域都要放入標籤。',tags:[]};
+    if(v.some(p=>p.id==='bad'))return{ok:false,msg:'切取 1 cm 會混入大量已停止分裂的伸長區與成熟區細胞，因此只取末端 1～2 mm 的分生區！',tags:['M11']};
+    if(m.z1.id!=='cap'||m.z2.id!=='mer'||m.z3.id!=='elo'||m.z4.id!=='mat'){
+      return{ok:false,msg:'位置順序不對：由最尖端往上依序為「根冠 → 分生區（1～2 mm）→ 伸長區 → 成熟區（具根毛）」。',tags:['M11']};
+    }
+    return{ok:true};
+  },
+  why:'根尖由先端依序為根冠、分生區、伸長區、成熟區。只有分生區細胞維持旺盛分裂活性，且範圍僅約 1～2 mm；若剪取過長（如 1 cm），大部分材料將是已經停止分裂的伸長區或成熟區細胞，視野中將難以找到分裂期細胞！'
+};
+"""
+    if ch_id == "活動2-1":
+        return """
+STAGES[5] = {
+  g:'g3', t:'DNA 粗萃取觀念總檢查', sub:'課本 P106–P108 綜合。',
+  kind:'drag', q:'把 6 張 DNA 粗萃取的觀念卡片，分類拖進「✓ 正確觀念」或「✕ 錯誤迷思」。',
+  hint:'思考清潔劑、蛋白酶（嫩精／鳳梨汁）、過濾殘渣或濾液，以及 95% 酒精的作用。',
+  note:'6 個空格、6 張卡片', sceneH:368,
+  scene:()=>`<rect width="600" height="368" fill="#FAF7F0"/>
+    <rect x="8" y="8" width="288" height="352" rx="12" fill="#E9F2E0" stroke="#4A7C3A" stroke-width="1.5"/>
+    <text x="152" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#2D5A27">✓ 正確觀念</text>
+    <rect x="304" y="8" width="288" height="352" rx="12" fill="#FCECE9" stroke="#C04B3A" stroke-width="1.5"/>
+    <text x="448" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#9E3122">✕ 錯誤迷思</text>`,
+  slots:[
+    S('t1',152,96,266,64,'t'), S('t2',152,188,266,64,'t'), S('t3',152,280,266,64,'t'),
+    S('f1',448,96,266,64,'f'), S('f2',448,188,266,64,'f'), S('f3',448,280,266,64,'f')
+  ],
+  pieces:[
+    LBL('ok1','清潔劑破壞磷脂，打破細胞膜與核膜',258,58,14),
+    LBL('ok2','無嫩精時，可改用鳳梨汁或木瓜汁',258,58,14),
+    LBL('ok3','最後為 DNA 粗萃取物，仍含部分蛋白質',258,58,14),
+    LBL('no1','加酒精後要用力攪拌，DNA 才會析出',258,58,14),
+    LBL('no2','95% 酒精能溶解 DNA 使其溶於上層',258,58,14),
+    LBL('no3','過濾時保留紗布殘渣，DNA 在殘渣裡',258,58,14)
+  ],
+  sol:{t1:'ok1',t2:'ok2',t3:'ok3',f1:'no1',f2:'no2',f3:'no3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<6)return{ok:false,msg:'6 張卡片都要放入欄位。',tags:[]};
+    const wT=['t1','t2','t3'].filter(k=>!m[k].id.startsWith('ok')).length;
+    const wF=['f1','f2','f3'].filter(k=>!m[k].id.startsWith('no')).length;
+    if(wT||wF)return{ok:false,msg:`有 ${wT+wF} 張分類有誤：DNA 不溶於冰酒精且不可用力攪拌；DNA 在濾液中不在殘渣裡；鳳梨／木瓜汁含蛋白酶可替代嫩精。`,tags:['D4','D6','D8']};
+    return{ok:true};
+  },
+  why:'清潔劑破壞磷脂而打破膜；鳳梨汁、木瓜汁也含分解蛋白質的酵素；DNA 不溶於酒精，而且不可攪拌；DNA 在濾液中；產物是仍含蛋白質的粗萃取物。'
+};
+"""
+    return ""
+
+
+def compute_old_to_new_map(txt: str, ch_id: str = "") -> dict[int, int]:
     """計算原始 STAGES 索引到過濾後新索引的對應表（未保留為 -1）。"""
     m = re.search(r"const\s+(?:ALL_STAGES|STAGES)\s*=\s*\[", txt)
     if not m:
@@ -498,10 +669,11 @@ def compute_old_to_new_map(txt: str) -> dict[int, int]:
     else:
         active_kinds = kinds
 
+    converted = CONVERTED_STAGE_INDICES.get(ch_id, set())
     mapping = {}
     new_i = 0
     for old_i, k in enumerate(active_kinds):
-        if k in ("drag", "build", "order"):
+        if k in ("drag", "build", "order") or old_i in converted:
             mapping[old_i] = new_i
             new_i += 1
         else:
@@ -570,7 +742,7 @@ def build_chapter(ch_id: str) -> dict:
     orig_bytes = os.path.getsize(src_path)
     txt = open(src_path, encoding="utf-8").read()
 
-    old_to_new = compute_old_to_new_map(txt)
+    old_to_new = compute_old_to_new_map(txt, ch_id)
 
     # 1. 移除 3-2 未被題目引用的 ORIGINAL_SLIDES
     sl_pruned = 0
@@ -586,8 +758,9 @@ def build_chapter(ch_id: str) -> dict:
     )
     assert key_cnt == 1, f"{ch_id}: KEY replacement failed"
 
-    # 3. 在 const KEY= 前過濾 STAGES，只留 drag / build / order
-    filter_js = """
+    # 3. 在 const KEY= 前替換改寫為互動題的實驗題並過濾 STAGES，只留 drag / build / order
+    converted_js = make_converted_stages_js(ch_id)
+    filter_js = converted_js + """
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
   if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {
@@ -647,8 +820,8 @@ def build_portal(chapter_stats: list):
         "1-1": 3, "1-2": 7, "1-3": 8, "1-4": 4,
         "2-1": 3, "2-2": 5, "2-3": 8, "2-4": 3,
         "3-1": 3, "3-2": 7,
-        "活動1-1": 4, "活動1-2": 3, "活動1-3": 3,
-        "活動2-1": 4, "活動3-1": 2, "活動3-2": 3,
+        "活動1-1": 6, "活動1-2": 3, "活動1-3": 4,
+        "活動2-1": 5, "活動3-1": 2, "活動3-2": 3,
     }
     for c in chapters_meta:
         c["total"] = expected_counts[c["id"]]
@@ -658,7 +831,7 @@ def build_portal(chapter_stats: list):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基礎生物｜互動式題目專區（全 70 題）</title>
+<title>基礎生物｜互動式題目專區（全 74 題）</title>
 <style>
   :root {{
     --bg: #f4f2ea;
@@ -857,7 +1030,7 @@ def build_portal(chapter_stats: list):
       <div class="progress-wrap">
         <div class="progress-row">
           <span>總完成進度</span>
-          <span id="total-progress-text">0 / 70 題</span>
+          <span id="total-progress-text">0 / 74 題</span>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="total-progress-fill"></div></div>
       </div>

@@ -1690,6 +1690,75 @@ document.addEventListener('keydown',e=>{
 <script>
 const el=id=>document.getElementById(id);
 
+STAGES[1] = {
+  g:'g1', t:'切出一片好切片', sub:'實驗一：徒手切片觀察軟木栓（課本 P41–P42）。',
+  kind:'drag', q:'把實驗一的 6 項操作與敘述拖進「✓ 正確做法」或「✕ 錯誤迷思」欄位。',
+  hint:'切片要薄才透光；柔軟材料可用白蘿蔔夾或雙刀片；軟木栓是死細胞。',
+  note:'6 個空格、6 張卡片', sceneH:368,
+  preRefs:[R('c_cut','課本 P41 步驟 4　切片'),R('c_mount','課本 P41 步驟 6　製片')],
+  scene:()=>`<rect width="600" height="368" fill="#FAF7F0"/>
+    <rect x="8" y="8" width="288" height="352" rx="12" fill="#E9F2E0" stroke="#4A7C3A" stroke-width="1.5"/>
+    <text x="152" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#2D5A27">✓ 正確做法</text>
+    <rect x="304" y="8" width="288" height="352" rx="12" fill="#FCECE9" stroke="#C04B3A" stroke-width="1.5"/>
+    <text x="448" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#9E3122">✕ 錯誤迷思</text>`,
+  slots:[
+    S('t1',152,96,266,64,'t'), S('t2',152,188,266,64,'t'), S('t3',152,280,266,64,'t'),
+    S('f1',448,96,266,64,'f'), S('f2',448,188,266,64,'f'), S('f3',448,280,266,64,'f')
+  ],
+  pieces:[
+    LBL('ok1','刀片沾水斜切，均勻切出薄片',258,58,14),
+    LBL('ok2','挑選透光較佳的切片製片',258,58,14),
+    LBL('ok3','軟葉片用白蘿蔔夾或雙刀片切',258,58,14),
+    LBL('no1','切片越厚細胞越完整越清楚',258,58,14),
+    LBL('no2','出現氣泡直接換高倍鏡避開',258,58,14),
+    LBL('no3','高倍鏡下見軟木栓細胞核葉綠體',258,58,14)
+  ],
+  sol:{t1:'ok1',t2:'ok2',t3:'ok3',f1:'no1',f2:'no2',f3:'no3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<6)return{ok:false,msg:'6 張卡片都要放入欄位。',tags:[]};
+    const wT=['t1','t2','t3'].filter(k=>!m[k].id.startsWith('ok')).length;
+    const wF=['f1','f2','f3'].filter(k=>!m[k].id.startsWith('no')).length;
+    if(wT||wF)return{ok:false,msg:`有 ${wT+wF} 張放錯欄位：切片需薄才透光、氣泡要輕壓排出、軟木栓是無細胞核與葉綠體的死細胞。`,tags:['M2','M4','M14']};
+    return{ok:true};
+  },
+  why:'切片要薄才透光，所以挑透光較佳的切片；柔軟材料可用白蘿蔔夾或雙刀片。氣泡要用解剖針輕壓蓋玻片壓出。軟木栓是死細胞，只看得到一格格的細胞壁。',
+  refs:[R('c_radish','原始簡報第 13 張　以白蘿蔔塊夾起材料再切片'),R('c_blade','原始簡報第 14 張　2 片刀片黏起再切片')]
+};
+STAGES[6] = {
+  g:'g2', t:'水蘊草葉綠體流動觀察', sub:'實驗二：課本 P43 水蘊草葉片觀察。',
+  kind:'drag', q:'將水蘊草葉片置於複式顯微鏡下觀察，看見葉綠體沿細胞壁順時針流動。把正確結論拖到右側對應格。',
+  hint:'葉綠體無游動構造；複式顯微鏡相當於平面旋轉 180°；低溫會降低分子與酵素活性。托盤有 2 張誘答卡。',
+  note:'3 個空格、5 張卡片', sceneH:310,
+  scene:()=>`<rect width="600" height="310" fill="#FAF7F0"/>
+    ${[
+      ['葉綠體移動原因','#2E6A8A','#DCEBF2'],
+      ['鏡下順時針→實際','#2D6A4F','#E2F0E8'],
+      ['0°C 冰水流速變化','#7A4B2A','#F6EAE0']
+    ].map(([lab,c,bg],i)=>`<rect x="10" y="${18+i*96}" width="176" height="74" rx="10" fill="${bg}" stroke="${c}" stroke-width="1.5"/>
+      <text x="98" y="${61+i*96}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${lab}</text>
+      <path d="M192 ${55+i*96} L212 ${55+i*96}" stroke="#9C8F7A" stroke-width="2.5" marker-end="none"/>`).join('')}`,
+  slots:[S('s1',402,55,360,64,'s1'), S('s2',402,151,360,64,'s2'), S('s3',402,247,360,64,'s3')],
+  pieces:[
+    LBL('c1','無游動構造，隨細胞質流動被動運行',350,58,14),
+    LBL('c2','實際也是順時針（旋轉 180° 方向不變）',350,58,14),
+    LBL('c3','流速變慢甚至停止（低溫抑制活性）',350,58,14),
+    LBL('x1','葉綠體靠自身鞭毛主動游動',350,58,14),
+    LBL('x2','實際為逆時針（上下左右顛倒相反）',350,58,14)
+  ],
+  sol:{s1:'c1',s2:'c2',s3:'c3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<3)return{ok:false,msg:'3 個空格都要放入卡片。',tags:[]};
+    if(m.s1.id!=='c1'||m.s2.id!=='c2'||m.s3.id!=='c3')return{ok:false,msg:'位置或觀念有誤：葉綠體無鞭毛是被動隨胞質流動；平面旋轉 180° 順逆時針不變；低溫會減慢胞質流動。',tags:['M15']};
+    return{ok:true};
+  },
+  why:'葉綠體本身無鞭毛或纖毛，是藉由細胞骨架（微絲）與細胞質流動被動帶動。在顯微鏡下看到的順時針流動，因相當於平面旋轉 180°，圓周方向依然保持順時針！低溫會抑制酵素活化與分子運動，使胞質流動變慢甚至停止。',
+  refs:[R('tb40','課本 P43 實驗二 水蘊草')]
+};
+
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
   if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {

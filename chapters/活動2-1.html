@@ -1549,6 +1549,41 @@ document.addEventListener('keydown',e=>{
 <script>
 const el=id=>document.getElementById(id);
 
+STAGES[5] = {
+  g:'g3', t:'DNA 粗萃取觀念總檢查', sub:'課本 P106–P108 綜合。',
+  kind:'drag', q:'把 6 張 DNA 粗萃取的觀念卡片，分類拖進「✓ 正確觀念」或「✕ 錯誤迷思」。',
+  hint:'思考清潔劑、蛋白酶（嫩精／鳳梨汁）、過濾殘渣或濾液，以及 95% 酒精的作用。',
+  note:'6 個空格、6 張卡片', sceneH:368,
+  scene:()=>`<rect width="600" height="368" fill="#FAF7F0"/>
+    <rect x="8" y="8" width="288" height="352" rx="12" fill="#E9F2E0" stroke="#4A7C3A" stroke-width="1.5"/>
+    <text x="152" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#2D5A27">✓ 正確觀念</text>
+    <rect x="304" y="8" width="288" height="352" rx="12" fill="#FCECE9" stroke="#C04B3A" stroke-width="1.5"/>
+    <text x="448" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#9E3122">✕ 錯誤迷思</text>`,
+  slots:[
+    S('t1',152,96,266,64,'t'), S('t2',152,188,266,64,'t'), S('t3',152,280,266,64,'t'),
+    S('f1',448,96,266,64,'f'), S('f2',448,188,266,64,'f'), S('f3',448,280,266,64,'f')
+  ],
+  pieces:[
+    LBL('ok1','清潔劑破壞磷脂，打破細胞膜與核膜',258,58,14),
+    LBL('ok2','無嫩精時，可改用鳳梨汁或木瓜汁',258,58,14),
+    LBL('ok3','最後為 DNA 粗萃取物，仍含部分蛋白質',258,58,14),
+    LBL('no1','加酒精後要用力攪拌，DNA 才會析出',258,58,14),
+    LBL('no2','95% 酒精能溶解 DNA 使其溶於上層',258,58,14),
+    LBL('no3','過濾時保留紗布殘渣，DNA 在殘渣裡',258,58,14)
+  ],
+  sol:{t1:'ok1',t2:'ok2',t3:'ok3',f1:'no1',f2:'no2',f3:'no3'},
+  shuffle:true,
+  check(m){
+    const v=Object.values(m).filter(Boolean);
+    if(v.length<6)return{ok:false,msg:'6 張卡片都要放入欄位。',tags:[]};
+    const wT=['t1','t2','t3'].filter(k=>!m[k].id.startsWith('ok')).length;
+    const wF=['f1','f2','f3'].filter(k=>!m[k].id.startsWith('no')).length;
+    if(wT||wF)return{ok:false,msg:`有 ${wT+wF} 張分類有誤：DNA 不溶於冰酒精且不可用力攪拌；DNA 在濾液中不在殘渣裡；鳳梨／木瓜汁含蛋白酶可替代嫩精。`,tags:['D4','D6','D8']};
+    return{ok:true};
+  },
+  why:'清潔劑破壞磷脂而打破膜；鳳梨汁、木瓜汁也含分解蛋白質的酵素；DNA 不溶於酒精，而且不可攪拌；DNA 在濾液中；產物是仍含蛋白質的粗萃取物。'
+};
+
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
   if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {
