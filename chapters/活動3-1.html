@@ -1058,6 +1058,149 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
 #play.selection-summary-fit #q-fb .refs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;}
 }
 </style>
+<style>
+#play:not([data-kind=forest]) #forest,#play[data-kind=forest] :is(#grid,#read-task-stem,.input-help),#forest [hidden]{display:none!important}
+#forest{max-width:1240px;margin:0 auto;padding:6px 8px 22px;font:15px/1.5 var(--sans);color:var(--ink);scroll-margin-top:68px}
+#forest :is(p,h2,h3){margin:0;line-height:1.5}
+#forest h2{font:700 23px/1.5 var(--serif)}
+#forest h3{font-size:19px}
+#forest button,#forest select{font:600 14px/1.35 var(--sans);color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:39px;padding:6px 12px;cursor:pointer}
+#forest button:enabled:hover{border-color:var(--accent);background:var(--accent-soft)}
+#forest button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+#forest .incorrect button[aria-pressed=true]{background:#fff2dc;border-color:#bc662e;color:#8a3d0b;box-shadow:none}
+#forest button:disabled{cursor:default;opacity:1}
+#forest :focus-visible{outline:3px solid #e59e34;outline-offset:2px}
+.mf-head,.mf-route,.mf-top,.mf-tally,.mf-key,.mf-actions,.mf-opts,.mf-legend,.mf-swatch,#mf-more{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mf-head{margin:0 0 9px}
+.mf-route span{color:var(--ink-2);font-size:14px;font-weight:600;padding:6px 10px;border-radius:7px}
+.mf-route .past{background:var(--accent-soft);color:var(--ink)}
+.mf-route .here,#forest #mf-go{background:#145641;color:white;border-color:#145641}
+#forest #mf-go:hover{background:#0c422f}
+.mf-lab{display:grid;grid-template-columns:1.27fr minmax(445px,1fr);gap:15px}
+.mf-left,.mf-panel{display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-width:0;border-radius:15px;padding:14px 16px}
+.mf-left{background:#153b32;color:#fffdf3;align-items:stretch}
+.mf-top{font-size:15px}
+.mf-top span,.mf-note,.mf-tally,#mf-instruction{font-size:14px}
+.mf-real{width:100%;min-height:0;flex:1 1 0;object-fit:cover;object-position:center 45%;border-radius:8px}
+.mf-swatches,.mf-split,.mf-settings,.mf-family{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf-swatches{text-align:center;font-size:13px}
+.mf-swatch{justify-content:space-around;padding:4px;background-size:cover;border-radius:8px;margin-bottom:4px}
+.mf-icon{display:inline-block;width:26%;vertical-align:middle}
+.mf-swatch .mf-icon:first-child{transform:rotate(-15deg)}
+.mf-swatch .mf-icon:last-child{transform:rotate(20deg)}
+.mf-panel{background:var(--surface);border:1px solid var(--line)}
+#mf-body{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:10px}
+.mf-pred,.mf-quiz{display:grid;gap:5px}
+.mf-pred b,.mf-quiz b{font-weight:650;font-size:15px}
+.mf-pred p{font-size:14px;color:var(--ink-2)}
+#forest .mf-opts button{padding:5px 7px;min-height:36px;flex:auto}
+.mf-opts{gap:4px}
+.mf-split{gap:12px}
+.mf-split .mf-opts:first-child{border-right:1px solid var(--line);padding-right:10px}
+#mf-msg{font-size:14px;background:var(--accent-soft);padding:9px 12px;border-radius:8px;line-height:1.45}
+#mf-msg.warn{background:#fff0d9;color:#7a330d}
+#mf-more,.mf-actions{flex-wrap:wrap}
+.mf-tree{position:relative;width:100%;aspect-ratio:1.83;background-size:cover;background-position:center;overflow:hidden;border-radius:9px;cursor:crosshair;user-select:none;touch-action:manipulation}
+#forest .mf-tree [data-bug]{position:absolute;width:12%;aspect-ratio:1.65;min-height:0;line-height:0;padding:0;border:0;background:transparent;transform:translate(-50%,-50%) rotate(var(--angle));cursor:crosshair;border-radius:45%;transition:opacity .23s,scale .23s;touch-action:manipulation}
+#forest .mf-tree [data-bug]:hover{background:none}
+#forest .mf-tree [data-bug] img{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 1px #17150866)}
+#forest .mf-tree [data-bug].taken{opacity:0;scale:.3;pointer-events:none}
+.mf-tree.assist [data-bug]{outline:1.6px dashed #ffe58a;box-shadow:0 0 0 2px #251a13aa}
+.mf-miss{position:absolute;pointer-events:none;transform:translate(-50%,-50%);font:700 28px/1 var(--sans);color:#ffce87;text-shadow:0 1px 3px #000;animation:mfMiss .49s ease-out}
+@keyframes mfMiss{to{opacity:0;transform:translate(-50%,-97%)}}
+.mf-legend{justify-content:center;gap:6px;background:#b1ac9c44;border-radius:9px;color:var(--ink);font-weight:600}
+.mf-legend .mf-icon{width:17%}
+#forest .mf-stats,.mf-record .mf-stats{width:100%;text-align:center;color:inherit;border-collapse:collapse;font-size:14px;line-height:1.42;margin:0;font-variant-numeric:tabular-nums}
+#forest .mf-stats :is(td,th),.mf-record .mf-stats :is(td,th){padding:5px 3px;color:inherit;background:none;white-space:nowrap;border:0;border-bottom:1px solid #8885}
+#forest .mf-stats caption,.mf-record .mf-stats caption{font-size:14px;font-weight:700;text-align:left;padding-bottom:5px}
+#forest .mf-stats thead th,.mf-record .mf-stats thead th{font-size:13px;font-weight:600;opacity:.9}
+#mf-live{background:#fffdf5;color:#243a33;padding:2px 8px;border-radius:8px}
+#mf-live p{padding:12px}
+.mf-dot{display:inline-block;vertical-align:middle;border:1px solid #83918d;width:13px;height:13px;border-radius:50%;margin-right:4px}
+.mf-dot.t1{background:#253137}.mf-dot.t0{background:#f6f3eb}
+.mf-chartbox{background:#fffdf6;color:#192f26;padding:14px 12px;border-radius:10px}
+.mf-plot{width:100%;display:block;font:13px var(--mono)}
+.mf-plot text{fill:currentColor}
+.mf-plot polyline{animation:mfReveal .38s ease-out}
+@keyframes mfReveal{from{opacity:.5}}
+.mf-graph{background:#fbfaf4;border:1px solid #deddd4;padding:10px;border-radius:10px;color:#233832}
+.mf-key{font-weight:600;font-size:14px}
+.mf-line1{color:#215b77}.mf-line0{color:#b35413}
+#mf-bottom{display:grid;gap:10px}
+.mf-family{gap:5px}
+.mf-family>div{display:flex;align-items:center;justify-content:center;padding:6px;background:#b6b8af33;border-radius:5px}
+.mf-family span{margin-inline:5px}
+#forest .mf-settings{gap:6px}
+.mf-settings label{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px}
+#forest .mf-settings select{padding:5px;min-height:36px}
+#forest .mf-sub,#mf-notes{font-size:13px;color:var(--ink-2)}
+#mf-notes{padding:9px 4px}
+#mf-notes summary,.mf-record summary{cursor:pointer;font-weight:650;font-size:15px}
+#mf-notes p{margin-block:7px}
+#mf-notes details,.mf-record{border-radius:10px;background:var(--surface);border:1px solid var(--line);padding:11px 15px}
+.mf-record,.mf-record table,.mf-past{margin-block:12px}
+.mf-presets{display:grid;gap:6px}
+#topbar #track .tseg.pending.now{background:#155546;color:white}
+@media(min-width:900px) and (max-height:810px){
+ .mf-panel,.mf-left{gap:7px;padding:10px 13px}
+ #forest{padding-top:3px}
+ .mf-head{margin-bottom:6px}
+ #mf-body{gap:7px}
+ #forest .mf-pred{gap:3px}
+ #forest #mf-msg{padding:7px 10px}
+ .mf-tree{aspect-ratio:1.96}
+ #forest .mf-opts button{font-size:13px;min-height:34px}
+}
+@media(max-width:1100px) and (min-width:900px){
+ .mf-lab{grid-template-columns:1fr minmax(420px,1.05fr)}
+ .mf-tree{aspect-ratio:1.45}
+ .mf-route span{font-size:12px;padding:5px}
+ .mf-tree [data-bug]{min-width:15%}
+ #forest .mf-opts button{padding:5px 3px;font-size:13px}
+}
+@media(max-width:899px){
+ #forest{padding:5px 0 14px;font-size:14px}
+ .mf-head{display:grid;gap:4px}
+ #forest h2{font-size:20px}
+ .mf-route{gap:3px;flex-wrap:wrap;justify-content:flex-start}
+ .mf-route span{font-size:12px;padding:4px}
+ .mf-lab{grid-template-columns:minmax(0,1fr);gap:9px}
+ .mf-panel,.mf-left{padding:10px;gap:7px}
+ .mf-real{flex:none;height:clamp(140px,43vw,300px)}
+ .mf-swatch .mf-icon{width:34%}
+ .mf-tree{aspect-ratio:1.4}
+ #forest .mf-tree [data-bug]{width:15%}
+ .mf-top,.mf-tally,.mf-key{font-size:13px}
+ .mf-pred{gap:4px}
+ .mf-split{gap:4px}
+ .mf-split .mf-opts:first-child{padding-right:3px}
+ #forest .mf-opts button{font-size:13px;padding:6px 3px;min-height:39px}
+ #forest .mf-stats,.mf-record .mf-stats,#forest .mf-stats thead th{font-size:12px}
+ .mf-settings label{flex-wrap:wrap}
+ #mf-notes details,.mf-record{overflow:auto;padding:8px}
+ body:has(#play[data-kind=forest]:not(.hidden)) #bar .barin{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){#forest *{animation:none!important;transition:none!important}}
+.mf-bars{display:grid;gap:6px}
+.mf-bars .mf-key span{font-size:13px;color:var(--ink-2)}
+.mf-meter{display:grid;grid-template-columns:57px 1fr 58px;align-items:center;gap:8px;font-size:14px}
+.mf-meter b{text-align:right;font-variant-numeric:tabular-nums}
+.mf-meter>div{height:13px;border-radius:5px;background:#92877830;overflow:hidden}
+.mf-meter>div i{display:block;height:100%;border-radius:5px;transition:width .24s ease-out}
+.mf-fill1{background:#377a99}.mf-fill0{background:repeating-linear-gradient(-45deg,#c7753c 0 6px,#e39958 6px 9px)}
+.mf-left:has(.mf-real){overflow:hidden}
+.mf-real{object-fit:contain;background:#0e2c25}
+#forest .mf-settings select:disabled{opacity:.8}
+@media(max-width:500px){
+ #topbar #track .tseg{flex:1 1 0!important;min-width:0!important;padding-inline:0!important}
+ .mf-route{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+ .mf-route span{font-size:11px;text-align:center;padding:5px 0}
+ #forest .mf-opts button{font-size:12px}
+ #forest .mf-actions button{padding:6px 8px;font-size:13px}
+ .mf-split .mf-opts button{min-width:0}
+ .mf-head{display:block}
+}
+</style>
 
 <style id="portal-quiz-only-css">
   /* 隱藏非互動題目介面（主頁、圖解、影片、簡報、返回首頁/圖解按鈕） */
@@ -1171,6 +1314,13 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
   html.font-xlarge #play .minihead,
   html.font-xlarge #play .qsub { font-size: 18px !important; }
   html.font-xlarge #play .card { font-size: 19px !important; }
+  html.font-large #forest :is(p, button:not([data-bug]), .mf-stats, .mf-pred b, .mf-quiz b) { font-size: 16px; }
+  html.font-xlarge #forest :is(p, button:not([data-bug]), .mf-stats, .mf-pred b, .mf-quiz b) { font-size: 18px; }
+  #forest .mf-opts { flex-wrap: wrap; }
+  #forest .mf-opts button { min-width: 0; }
+  @media (max-width: 650px) {
+    #forest .mf-stats { font-size: 12px !important; }
+  }
 </style>
 
 </head>
@@ -1214,7 +1364,7 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
       <div class="section-heading"><div><span class="edition">CHOOSE YOUR PATH</span><h2 id="routes-title">選一條路，開始探索。</h2></div><p>第一次學習，建議從圖解出發。</p></div>
       <div class="route-grid">
         <article class="route"><span class="route-no">01 / EXPLORE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7q8-2 15 3q7-5 15-3v25q-8-2-15 2q-7-4-15-2Z M20 10v24 M10 13l6 2 M24 15l6-2 M10 19l6 2 M24 21l6-2"/></svg><h3>讀懂圖像與證據</h3><p>8 張圖解，循著「環境影響生物的演變」的線索，觀察圖像，再解釋證據。</p><div class="route-actions"><button id="route-learn">進入圖解教學 ↗</button><span class="edition">可全螢幕投影</span></div></article>
-        <article class="route"><span class="route-no">02 / CHALLENGE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26v28H7Z M13 14l3 3l6-6 M13 24l3 3l6-6 M25 16h4 M25 26h4"/></svg><h3>讓推理成為答案</h3><p>完成 6 道多元任務。保留操作與推理，整理自己的學習診斷卡。</p><div class="route-actions"><button id="route-play">開始互動練習 ↗</button><span class="edition">可自由選題</span></div></article>
+        <article class="route"><span class="route-no">02 / CHALLENGE</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26v28H7Z M13 14l3 3l6-6 M13 24l3 3l6-6 M25 16h4 M25 26h4"/></svg><h3>讓推理成為答案</h3><p>完成 6 道任務。第 3 題化身天敵，在不同顏色的樹幹上捕蛾，追蹤四代的族群變化。</p><div class="route-actions"><button id="route-play">開始互動練習 ↗</button><span class="edition">可自由選題</span></div></article>
         <article class="route"><span class="route-no">03 / PRESENT</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h30v22H5Z M20 29v7 M13 36h14 M17 13l8 5-8 5Z"/></svg><h3>把課堂搬上螢幕</h3><p>18 頁原始簡報與原有逐步畫面，用方向鍵掌握課堂節奏。</p><div class="route-actions"><button id="go-show">開啟課堂簡報 ↗</button></div></article>
 
         <article class="route"><span class="route-no">04 / WATCH</span><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="3"/><path d="M16 14l10 6-10 6Z"/></svg><h3>教學影片</h3><p>跟著教學影片梳理環境影響生物的演變，依自己的節奏播放、暫停與複習。</p><div class="route-actions"><button id="route-video">觀看教學影片 ↗</button><span class="edition">影片播放</span></div></article>
@@ -1244,7 +1394,7 @@ body:has(#play:not(.hidden)) .head-nav{display:none!important;}
     </div>
   </div></div></div></section>
 
-  <section id="play" class="hidden"><div class="grid" id="grid">
+  <section id="play" class="hidden"><section id="forest" aria-label="樺尺蛾天擇實驗室"></section><div class="grid" id="grid">
     <div class="stage" id="stagecard">
       <button class="board-zoom" id="board-zoom" type="button" aria-pressed="false">放大操作圖</button>
       <svg class="board" id="board" viewBox="0 0 600 530" role="group" aria-label="細胞構造操作區"></svg>
@@ -1494,14 +1644,7 @@ const STAGES=[
  blanks:[{o:['1','4','2'],a:2,tag:'E5'},{o:['4%','25%','40%'],a:1,tag:'E6'},{o:['8','6','12'],a:0,tag:'E5'},{o:['1851 年','1852 年','1855 年'],a:1,tag:'E5'}],
  why:'1848 年剩 1 黑 7 白：黑白配產 2 黑 2 白、3 對白白配產 12 白，所以 1849 年黑棋 2 個。之後黑棋每代加倍：2 → 4（4 ÷ 16 ＝ 25%）→ 8 → 16，白棋在 1852 年完全消失。',
  refs:[R('f17_1','原始簡報第 17 張　討論 2 參考答案'),R('tb153','課本 P153　表格')]},
-{g:'g3',t:'換成白紙、從零開始',sub:'課本 P153 討論 3、4。',
- kind:'fill',flabel:'觀念題 · 下拉選單',q:'想一想兩種「改變規則」後的結果。',
- hint:'天擇只能在「已經存在」的變異中挑選。',
- note:'原始簡報第 18 張：討論 3、4',sceneH:338,scene:()=>im('f18_0',0,0,600,338),
- fill:'① 1852 年白棋已消失，若 1854 年後改用白紙，{0}<br>② 原因：{1}<br>③ 若 1848 年黑：白＝0：16，在黑紙上玩到 1854 年，黑：白＝{2}',
- blanks:[{o:['白棋會慢慢回到 15 個','無法回復到 1848 年的分布','黑棋會立刻全部消失'],a:1,tag:'E7'},{o:['族群中已沒有白棋（白蛾）這個變異','白紙上黑棋會變成白棋','白紙讓白棋繁殖得比較快'],a:0,tag:'E7'},{o:['16：0','8：8','0：16'],a:2,tag:'E8'}],
- why:'白棋消失後，族群中已沒有淺色的變異，改成白紙也回不到 1848 年的分布。一開始沒有黑棋（沒有變異）時，不管在什麼顏色的紙上，族群永遠是 0：16。',
- refs:[R('f18_2','原始簡報第 18 張　討論 3、4 參考答案')]},
+{g:'g3',t:'樺尺蛾天擇實驗室',sub:'課本第 150～153 頁',kind:'forest',q:'判讀環境，捕食樺尺蛾，追蹤四代的數量與比例。'},
 {g:'g3',t:'天擇觀念總檢查',sub:'活動 3-1 綜合。',
  kind:'multi',q:'關於曼徹斯特樺尺蠖與圍棋模擬，下列哪些敘述正確？',hint:'選出 3 項。',
  preRefs:[R('moth','深色與淺色的樺尺蠖'),R('f17_1','圍棋模擬結果')],
@@ -1597,9 +1740,10 @@ document.addEventListener('keydown',e=>{
 <script>
 const el=id=>document.getElementById(id);
 
+const __PORTAL_KEEP_KINDS = new Set(["drag", "build", "order", "bench", "scope", "hunt", "kiwi", "forest"]);
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
-  if (s && (s.kind === 'drag' || s.kind === 'build' || s.kind === 'order')) {
+  if (s && __PORTAL_KEEP_KINDS.has(s.kind)) {
     __PORTAL_KEEP_IDX.push(i);
   }
 });
@@ -1609,8 +1753,417 @@ const REVEAL_N=5;   /* 答錯幾次後自動顯示答案 */
 const SOLS={};
 let ST={idx:0,tries:{},errors:{},tags:{},passed:{},revealed:{},drafts:{},who:{n:'',c:'',s:''},t0:0,done:false};
 let fillv=[];let place={},sel=null,answered=false,pick=new Set(),order=[],layout={},currentRendered=false;
+/* 活動 3-1，第五題。以下樹皮與蛾均為操作示意圖。照片使用同頁翰林 IMG.moth。 */
+const forest=(()=>{
+const $=id=>el('mf-'+id),root=()=>el('forest'),current=()=>STAGES[ST.idx].kind==='forest';
+const seq=n=>Array.from({length:n},(_,i)=>i);
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+function mix(list,R=Math.random){for(let j=list.length-1;j>0;j--){const k=Math.floor(R()*(j+1));[list[k],list[j]]=[list[j],list[k]]}return list}
+const cache={};
+function texture(kind,dark){
+ const id=kind+dark;if(cache[id])return cache[id];
+ const tree=kind==='tree',w=tree?1152:220,h=tree?640:136,can=document.createElement('canvas');can.width=w;can.height=h;
+ const c=can.getContext('2d'),rand=rng(tree?1811:963);
+ if(tree){
+  const pix=c.createImageData(w,h),arr=pix.data,grid=Float32Array.from(seq(65536),()=>rand()-.5);
+  function noise(x,y){
+   const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,k=(j*256+i)&65535;
+   return (grid[k]*(1-a)+grid[(k+1)&65535]*a)*(1-b)+(grid[(k+256)&65535]*(1-a)+grid[(k+257)&65535]*a)*b
+  }
+  for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++){
+   const z=x+noise(x/145,y/170)*36+noise(x/34,y/66)*13+noise(x/5,y/10)*3;
+   const n=noise(z/34,y/174),g=noise(z/14,y/51),v=noise(z/4,y/24),crack=Math.max(0,.095-Math.abs(n+.33*g+.12*v))*690;
+   const l=noise(x/83,y/76)+.47*noise(x/21,y/20)+.29*noise(x/6,y/5)+.18*(rand()-.5);
+   const lichen=l>.15?1:0,b=(dark?59:177)+n*52+g*44+v*38+(rand()-.5)*39+noise(x/2,y/3)*28-crack*(lichen ? .4 : 1);
+   const val=b+lichen*(dark?12:29)+(Math.abs(l-.15)<.025?14:0);
+   arr[p++]=val+(dark?4:9);arr[p++]=val+(dark?0:lichen?10:3);arr[p++]=val-(dark?2:9);arr[p++]=255
+  }
+  c.putImageData(pix,0,0);
+  for(let i=0;i<5400;i++){
+   const x=rand()*w,y=rand()*h;
+   c.strokeStyle=rand()>.46?'#281d1536':'#fffbd727';c.lineWidth=.35+rand()*2;
+   c.beginPath();c.moveTo(x,y);c.lineTo(x+rand()*6-3,y+rand()**3*34);c.stroke()
+  }
+ }else{
+  c.translate(110,66);
+  for(let side of [-1,1]){
+   c.save();c.scale(side,1);
+   c.beginPath();c.moveTo(0,-25);c.bezierCurveTo(21,-29,69,-40,101,-25);
+   c.bezierCurveTo(107,-20,87,4,71,9);c.quadraticCurveTo(67,16,57,15);
+   c.bezierCurveTo(58,31,34,39,12,33);c.lineTo(1,26);c.closePath();
+   c.fillStyle=dark?'#292622':'#e1dfd0';c.fill();c.strokeStyle=dark?'#141311':'#776f61';c.lineWidth=2;c.stroke();c.clip();
+   for(let k=0;k<8;k++){
+    c.strokeStyle=dark?'#726a5d':'#989287';c.lineWidth=1.3;c.beginPath();c.moveTo(5,-15);c.lineTo(100-k*9,-33+k*11);c.stroke()
+   }
+   for(let j=0;j<4;j++){
+    c.strokeStyle=dark?'#14130e':'#71695f';c.lineWidth=2+rand()*3;c.beginPath();for(let y=-44;y<41;y+=3)c.lineTo(19+j*21-y*.31+rand()*8+Math.sin(y*.22)*3,y);c.stroke()
+   }
+   for(let j=0;j<1160;j++){c.fillStyle=rand()<.48?'#0706098a':'#fffde463';c.fillRect(rand()*104,rand()*80-42,1+rand()*3,1+rand()*2)}
+   c.restore()
+  }
+  c.fillStyle=dark?'#141413':'#776f66';c.beginPath();c.ellipse(0,1,9,36,0,0,7);c.fill();
+  for(let k=-21;k<29;k+=7){c.fillStyle=dark?'#524e48':'#bfb6a4';c.fillRect(-6,k,12,3)}
+  for(let a of [-1,1]){c.strokeStyle='#28241b';c.lineWidth=2;c.beginPath();c.moveTo(0,-29);c.quadraticCurveTo(6*a,-45,21*a,-53);c.stroke()}
+ }
+ return cache[id]=can.toDataURL('image/png')
+}
+const pct=(x,n)=>n?+(100*x/n).toFixed(2)+'%':'—';
+const tone=k=>k?'深':'淺',dot=k=>`<i class="mf-dot t${+k}"></i>`;
+const icon=k=>`<img class="mf-icon" draggable="false" alt="${tone(k)}蛾" src="${texture('moth',+k)}">`;
+const sum=a=>a.reduce((s,n)=>s+n,0);
+function makeRound(n,bark,mode=0){
+ return {n,bark,mode,seed:Math.floor(Math.random()*2e9),caught:[],miss:0,pairs:[]}
+}
+function bugs(r){
+ const R=rng(r.seed),colors=mix(seq(16).map(i=>+(i<r.n)),R);
+ return colors.map((k,j)=>({k,x:11.3+(j%4)*25+(R()-.5)*9,y:12.4+Math.floor(j/4)*25+(R()-.5)*7,a:(R()-.5)*92}))
+}
+function stats(r){
+ const list=bugs(r),caught=sum(r.caught.map(j=>list[j].k)),left=r.n-caught;
+ return {caught,left,light:r.caught.length-caught,lleft:16-r.n-r.caught.length+caught}
+}
+function statTable(r,caption=''){
+ const {caught,left,light,lleft}=stats(r);
+ return `<table class="mf-stats">${caption?`<caption>${caption}</caption>`:''}<thead><tr><th>蛾色</th><th>起始</th><th>被捕</th><th>存活</th><th>被捕率</th><th>存活率</th></tr></thead>
+ <tbody>${[[1,r.n,caught,left],[0,16-r.n,light,lleft]].map(([k,n,c,s])=>`<tr><th>${dot(k)}${tone(k)}</th><td>${n}</td><td>${c}</td><td>${s}</td><td>${pct(c,n)}</td><td><b>${pct(s,n)}</b></td></tr>`).join('')}</tbody></table>`
+}
+function pairUp(r){
+ const rest=mix(bugs(r).filter((_,j)=>!r.caught.includes(j)).map(x=>x.k));
+ r.pairs=seq(4).map(j=>rest.slice(2*j,2*j+2))
+}
+function pairs(r){
+ return `<div class="mf-family">${r.pairs.map(([a,b])=>`<div>${dot(a)}${dot(b)}<span>→</span>${dot(a)}${dot(a)}${dot(b)}${dot(b)}</div>`).join('')}</div>`
+}
+function chart(rounds){
+ const counts=rounds.map(r=>r.n);
+ const W=480,H=152,dx=417/(d.step===5?8:4),X=j=>34+j*dx,Y=n=>119-6.45*n;
+ return `<svg class="mf-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="歷代深色蛾隻數 ${counts.join('、')}。淺色蛾隻數 ${counts.map(n=>16-n).join('、')}">
+ ${[0,4,8,12,16].map(n=>`<path d="M31 ${Y(n)}H461" stroke="currentColor" opacity=".17"/><text x="22" y="${Y(n)+4}" text-anchor="end">${n}</text>`).join('')}
+ ${rounds.map((r,j)=>`<rect x="${X(j)-16}" y="125" width="32" height="5" rx="2" fill="${r.bark?'#49413b':'#dedbca'}" stroke="#776e5d" stroke-width=".5"><title>${tone(r.bark)}幹</title></rect>`).join('')}
+ ${counts.map((n,j)=>`<text x="${X(j)}" y="145" text-anchor="middle">${1848+j}</text>`).join('')}
+ ${[0,1].map(k=>`<g class="mf-line${k}"><polyline points="${counts.map((n,j)=>X(j)+','+Y(k?n:16-n)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" ${k?'':'stroke-dasharray="6 4"'}/>${counts.map((n,j)=>`<circle cx="${X(j)}" cy="${Y(k?n:16-n)}" r="${k?4:5.5}" fill="currentColor"><title>${1848+j} 年，${tone(k)}蛾 ${k?n:16-n} 隻</title></circle>`).join('')}</g>`).join('')}</svg>`
+}
+function records(rows){
+ return `<table class="mf-stats"><thead><tr><th>模擬年</th><th>樹幹</th><th>深蛾</th><th>淺蛾</th><th>深蛾比例</th><th>淺蛾比例</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${1848+i}</th><td>${tone(r.bark)}</td><td>${r.n}</td><td>${16-r.n}</td><td>${pct(r.n,16)}</td><td>${pct(16-r.n,16)}</td></tr>`).join('')}</tbody></table>`
+}
+
+
+const scenes=[
+ ['1800 年前後','假設郊林空氣乾淨，樹幹覆有灰白地衣。',0],
+ ['1848 年工業區','燃煤的煙灰沉積，樹幹表面被煤煙覆蓋。',1],
+ ['假設 1854 年後','污染減少，煤灰退去，灰白地衣逐漸恢復。',0]];
+const modes=['醒目者優先','機率捕食','隨機捕食'];
+const limit=8,qty=a=>a.caught.length,full=a=>qty(a)===8;
+const num=(a,max,f=0)=>Number.isInteger(a)&&a>=0&&a<=max?a:f;
+function restore(v){
+ const a=v?.v===1?v:{};
+ function round(x,n,bark){
+  if(!x||x.n!==n||x.bark!==bark)return makeRound(n,bark);
+  const r=makeRound(n,bark,num(x.mode,2));
+  r.seed=num(x.seed,2e9,r.seed);r.miss=num(x.miss,999999);
+  r.caught=Array.isArray(x.caught)?[...new Set(x.caught.filter(j=>num(j,15,-1)>=0))].slice(0,8):[];
+  r.byBot=num(x.byBot,999999);r.byHand=num(x.byHand,999999);
+  if(full(r)){
+   if(Array.isArray(x.pairs)&&x.pairs.length===4&&x.pairs.every(z=>Array.isArray(z)&&z.length===2&&z.every(k=>k===0||k===1))&&sum(x.pairs.flat())===stats(r).left)r.pairs=x.pairs;
+   else pairUp(r)
+  }
+  return r
+ }
+ function series(items,free=false){
+  const rows=[];let n=free?num(items?.[0]?.n,16,8):1;
+  for(let j=0;j<=(free?limit:4);j++){
+   const x=items?.[j],r=round(x,n,free?num(x?.bark,1,1):1);rows.push(r);
+   if(!full(r)||!items?.[j+1])break;
+   n=2*stats(r).left
+  }
+  return rows
+ }
+ const trials=[round(a.trials?.[0],8,0),round(a.trials?.[1],8,1)],main=series(a.main),free=series(a.free,true);
+ const max=!a.predicted?0:!full(trials[0])?1:!full(trials[1])?2:main.length<5?3:4;
+ const done=a.done===true&&max===4;
+ return {v:1,started:a.started===true,step:num(a.step,done?5:max,max),predicted:!!a.predicted,done,main,free,trials,
+ answers:seq(6).map(j=>num(a.answers?.[j],1,-1)),quiz:seq(4).map(j=>num(a.quiz?.[j],2,-1)),
+ errors:[0,1].map(j=>num(a.errors?.[j],REVEAL_N)),shift:a.shift===true,assisted:a.assisted===true}
+}
+let d,timer=0,auto=false,continuous=false,rate=1;
+const active=()=>d.step===5?d.free:d.main,last=rows=>rows[rows.length-1],now=()=>d.step===1||d.step===2?d.trials[d.step-1]:last(active());
+function stop(){clearTimeout(timer);auto=continuous=false;rate=1}
+function saveWork(){ST.drafts[2]={forest:d};save()}
+function change(){let first=!d.started;d.started=true;saveWork();if(first){drawTrack();el('barmsg').textContent='第 3 題 · '+summary()}}
+function mount(v){d=restore(v);ST.attempts=ST.attempts||{};answered=d.done;paint()}
+function summary(){const a=ST.drafts?.[2]?.forest;return !a?.started?'尚未實驗':a.done?'完成 4 代與判讀':a.step===0?'判讀環境':a.step<3?'捕食對照 '+a.trials.filter(full).length+'/2':'已繁殖 '+(a.main.length-1)+' 代'}
+function showResult(r){
+ const s=stats(r),n=qty(r);
+ return '深蛾 '+r.n+' 隻，被捕 '+s.caught+'，被捕率 '+pct(s.caught,r.n)+'，存活率 '+pct(s.left,r.n)+'。淺蛾 '+(16-r.n)+' 隻，被捕 '+s.light+'，被捕率 '+pct(s.light,16-r.n)+'，存活率 '+pct(s.lleft,16-r.n)+'。捕食成功率 '+pct(n,n+r.miss)+'（'+n+' / '+(n+r.miss)+'）'
+}
+function report(){
+ const a=ST.drafts?.[2]?.forest;if(!a?.started)return [];
+ const lines=['','【第 3 題　樺尺蛾天擇實驗室】',summary()+'。環境判讀答錯 '+a.errors[0]+' 次，證據判讀答錯 '+a.errors[1]+' 次。'+(a.assisted?'曾參考解答。':''),'以下為簡化模型的模擬資料。未出現的蛾色或尚未出擊以 — 表示。'];
+ a.trials.forEach((r,j)=>{if(full(r))lines.push(tone(j)+'色樹幹，手動捕食。'+showResult(r))});
+ function history(rows,label){
+ lines.push(label);
+ rows.forEach((r,j)=>{lines.push((1848+j)+' 年，'+tone(r.bark)+'色樹幹，深 '+r.n+'（'+pct(r.n,16)+'），淺 '+(16-r.n)+'（'+pct(16-r.n,16)+'）');
+ if(full(r))lines.push((r.byBot?modes[r.mode]+(r.byHand?'＋手動':''):'手動捕食')+'。'+showResult(r))})
+ }
+ if(a.step>=3||a.main.length>1)history(a.main,'課本模擬');
+ if(a.free.length>1||a.step===5)history(a.free,'自由實驗');
+ return lines
+}
+function details(){
+ const a=ST.drafts?.[2]?.forest;if(!a?.started)return '';
+ return `<details class="mf-record" open><summary>第 3 題 · 樺尺蛾天擇實驗室　${summary()}</summary>
+ ${a.trials.filter(full).map(r=>statTable(r,tone(r.bark)+'色樹幹 · 命中 '+qty(r)+' / '+(qty(r)+r.miss))).join('')}
+ ${a.main.length>1?records(a.main):''}<p>模擬資料。各色存活率以該色起始數量為分母，未出現的蛾色以「—」表示。</p></details>`
+}
+function go(n){stop();d.step=n;change();paint();scrollToLab()}
+function scrollToLab(){if(innerWidth<900)root().scrollIntoView({block:'start',behavior:'instant'})}
+function feedback(msg,warn=false){if(warn&&innerWidth<900)$('msg').scrollIntoView({block:'center'});$('msg').textContent=msg;$('msg').classList.toggle('warn',warn)}
+function setAction(name,fn){
+ $('go').hidden=!name;$('go').textContent=name||'';action=fn;
+ el('check-btn').textContent=name||'實驗進行中';
+ el('check-btn').classList.toggle('hidden',!name||answered);
+ el('next-btn').classList.toggle('hidden',!answered);el('next-btn').textContent='查看診斷卡';
+ el('skip-btn').classList.toggle('hidden',answered);el('barmsg').textContent='第 3 題 · '+summary()
+}
+let action;
+function check(){if(action)action()}
+function paint(){
+ const step=d.step,group=step===0?0:step<=2?1:step-1;
+ const title=['環境判讀','淺幹捕食','深幹捕食','四代繁殖','證據判讀','自由實驗'][step];
+ root().dataset.step=step;
+ root().innerHTML=`<div class="mf-head"><h2>樺尺蛾天擇實驗室</h2><div class="mf-route">${['判讀環境','扮演天敵','追蹤四代','解讀數據','自由實驗'].map((v,j)=>`<span class="${j===group?'here':j<group||d.done&&j<4?'past':''}">${j<group||d.done&&j<4?'✓':j+1} ${v}</span>`).join('')}</div></div>
+ <div class="mf-lab"><section class="mf-left" id="mf-left"></section>
+ <section class="mf-panel"><div id="mf-body"></div><div id="mf-msg" role="status"></div>
+ <div class="mf-actions"><div id="mf-more"></div><button id="mf-go"></button></div></section></div>
+ <div id="mf-notes"></div>`;
+ $('go').onclick=check;
+ if(!step)prediction();else if(step===4)conclusion();else field();
+}
+function extra(label,id,fn){
+ const b=document.createElement('button');b.id='mf-'+id;b.textContent=label;b.onclick=fn;$('more').append(b);return b
+}
+function selectButtons(key,items,j,disabled=false){
+ return `<div class="mf-opts">${items.map((name,k)=>`<button data-mf-q="${j}" data-mf-a="${k}" aria-pressed="${d[key][j]===k}" ${disabled?'disabled':''}>${name}</button>`).join('')}</div>`
+}
+function bindAnswers(key){
+ root().querySelectorAll('[data-mf-q]').forEach(b=>b.onclick=()=>{
+ const j=+b.dataset.mfQ;d[key][j]=+b.dataset.mfA;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));
+ b.parentElement.classList.remove('incorrect');change()
+ })
+}
+function evaluate(key,correct,tags,hints,callback){
+ const answers=d[key],section=+(key==='quiz');
+ if(answers.includes(-1)){feedback('還有未選的項目，請先完成每一列。',true);return}
+ ST.attempts[2]=(ST.attempts[2]||0)+1;
+ const bad=correct.findIndex((k,j)=>k!==answers[j]);
+ root().querySelectorAll('.mf-opts').forEach((x,j)=>x.classList.toggle('incorrect',answers[j]!==correct[j]));
+ if(bad>=0){
+ d.errors[section]++;ST.errors[2]=(ST.errors[2]||0)+1;addTags([tags[bad]]);
+ if(d.errors[section]<REVEAL_N){change();feedback(hints[bad]+'　請修正標色的選項。',true);return}
+ d.assisted=true;d[key]=correct.slice()
+ }
+ callback();change();paint();drawTrack()
+}
+function prediction(){
+ $('left').innerHTML=`<div class="mf-top"><b>曼徹斯特的樺尺蛾</b><span>翰林 · 第 150 頁</span></div><img class="mf-real" src="${IMG.moth}" alt="翰林教材照片，樹皮上的深色與淺色樺尺蛾">
+ <div class="mf-swatches">${[0,1].map(k=>`<div><div class="mf-swatch" style="background-image:var(--b${k})">${icon(0)}${icon(1)}</div>${tone(k)}色樹幹 · 模擬</div>`).join('')}</div>`;
+ $('body').innerHTML=`<h3>哪一色的蛾最容易被鳥發現？</h3><p>比較兩種樹皮上的蛾，依線索判斷當地樹幹的顏色，再預測天敵較容易發現哪一色。</p>
+ ${scenes.map(([title,note,k],j)=>`<div class="mf-pred"><b>${title}</b><p>${note}</p><div class="mf-split">${selectButtons('answers',['淺色樹幹','深色樹幹'],2*j,d.predicted)}${selectButtons('answers',['淺蛾顯眼','深蛾顯眼'],2*j+1,d.predicted)}</div></div>`).join('')}`;
+ bindAnswers('answers');const keys=scenes.flatMap(([a,b,k])=>[k,1-k]);
+ feedback(d.predicted?(d.errors[0]===REVEAL_N?'已列出答案。':'判斷正確！')+'背景和翅色的反差越大，蛾越容易被發現。':'年代提供情境線索。1854 年後的變化是課本假設，並非歷史紀錄。');
+ setAction(d.predicted?'開始捕食 →':'檢查預測',d.predicted?()=>go(1):()=>evaluate('answers',keys,keys.map(()=>'E3'),keys.map((_,j)=>scenes[Math.floor(j/2)][0]+(j%2?'，比較翅色與樹皮的反差。':'，再看樹幹表面覆蓋的是什麼。')),()=>d.predicted=true))
+}
+function survival(r){
+ const s=stats(r);
+ return `<div class="mf-bars"><div class="mf-key"><b>${tone(r.bark)}色樹幹</b><span>${full(r)?'命中率 '+pct(8,8+r.miss):'目前存活率'}</span></div>
+ ${[1,0].map(k=>{const val=pct(k?s.left:s.lleft,8);return `<div class="mf-meter"><span>${dot(k)}${tone(k)}蛾</span><div><i style="width:${val}" class="mf-fill${k}"></i></div><b>${val}</b></div>`}).join('')}</div>`
+}
+function mountWithImages(v){
+ for(const k of [0,1])root().style.setProperty('--b'+k,'url("'+texture('tree',k)+'")');
+ mount(v)
+}
+
+
+function field(){
+ const trial=d.step<3,free=d.step===5,rows=active(),r=now(),n=rows.length-1,end=!trial&&n===(free?limit:4),finished=full(r);
+ const date=trial?(d.step===1?'對照 A · 潔淨林地':'對照 B · 煤煙覆蓋'):(1848+n)+' 年 · '+(n?'第 '+n+' 子代':'親代');
+ $('left').innerHTML=`<div class="mf-top"><b>${date}</b><span>${tone(r.bark)}色樹幹 · 示意</span></div>
+ <div class="mf-tree" id="mf-tree" style="background-image:var(--b${r.bark})" role="group" aria-label="${tone(r.bark)}色樹幹上的樺尺蛾"></div>
+ <div class="mf-tally" id="mf-tally"></div>
+ <div id="mf-live"></div>`;
+ const scene=$('tree');
+ if(!trial&&!end&&!finished&&!auto&&free&&d.shift&&n===7)scene.setAttribute('aria-label','1855 年改為淺色背景');
+
+ const list=bugs(r);
+ list.forEach(({k,x,y,a},j)=>{
+ const b=document.createElement('button');b.dataset.bug=j;
+ b.style.cssText=`left:${x}%;top:${y}%;--angle:${a}deg`;
+ b.setAttribute('aria-label','第 '+(j+1)+' 隻樺尺蛾');
+ b.innerHTML=icon(k);b.firstChild.alt='';
+ if(r.caught.includes(j)){b.hidden=true;b.disabled=true}
+ else b.disabled=end||finished||auto;
+ b.onclick=e=>{e.stopPropagation();if(!auto&&!end&&!full(r))strike(j,false)};
+ scene.append(b)
+ });
+ scene.onclick=e=>{
+ if(auto||end||full(r)||e.target!==scene)return;
+ const rect=scene.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*100/rect.width,y=(e.clientY-rect.top)*100/rect.height;
+ strike(-1,false,x,y)
+ };
+ tally();
+ if(trial){
+ $('body').innerHTML=`<h3>你是捕食樺尺蛾的鳥</h3>
+ <p>先抓最容易看見的蛾。點中 8 隻就停止，點到樹皮算一次失手。</p>
+ <div class="mf-legend">${icon(1)} 深蛾 8 隻　${icon(0)} 淺蛾 8 隻</div>
+ <b class="mf-key">兩色蛾的存活率</b><div id="mf-a"></div><div id="mf-b"></div>`;
+ for(const [j,div] of ['a','b'].entries()){
+ const a=d.trials[j];$(div).innerHTML=j<d.step?survival(a):'<p>下一輪換深色樹幹，兩色仍各 8 隻。</p>'
+ }
+ feedback(finished?(d.step===1?'留下的蛾已標記。換到深色樹幹，看看哪一色容易被發現。':contrast()):'被捕率＝該色被捕數 ÷ 該色起始數。存活率以同一分母計算。');
+ setAction(finished?(d.step===1?'換深色樹幹 →':'追蹤四代 →'):'',finished?()=>go(d.step+1):null);
+ if(!finished)extra('標出剩餘位置','assist',()=>{scene.classList.toggle('assist');$('assist').textContent=scene.classList.contains('assist')?'隱藏位置':'標出剩餘位置'});
+ $('notes').innerHTML='<p>兩輪各放 8 深、8 淺，方便比較。命中率＝捕到的蛾數 ÷ 全部出擊次數。兩輪只反映你的操作，其他人可能得到不同結果。</p>';
+ }else{
+ $('body').innerHTML=`<div class="mf-top"><h3>${free?'自由實驗':'從 1 深、15 淺開始'}</h3><strong>${n} / ${free?limit:4} 代</strong></div>
+ <div class="mf-graph"><div class="mf-key"><b>各代隻數</b><span class="mf-line1">━ 深蛾 ${r.n}</span><span class="mf-line0">┄ 淺蛾 ${16-r.n}</span></div>${chart(rows)}</div>
+ <div id="mf-bottom"></div>`;
+ if(end){
+ $('bottom').innerHTML=`<p>深蛾由 <b>${rows[0].n} 隻</b> 變為 <b>${r.n} 隻</b>，目前占 ${pct(r.n,16)}。淺蛾有 ${16-r.n} 隻，占 ${pct(16-r.n,16)}。</p>`;
+ feedback(r.n===0||r.n===16?'已有一種蛾消失。想一想，換成另一種背景能讓牠重新出現嗎？':'兩色仍然存在。換一種環境，哪一色可能占優勢？');
+ setAction(free?'回到實驗結論':'解讀數據 →',()=>go(4));
+ if(free)extra('重新設定','reset',()=>resetFree(rows[0].n,rows[0].bark,rows[0].mode))
+ }else if(finished){
+ const s=stats(r);
+ $('bottom').innerHTML=`<div class="mf-key"><b>倖存者隨機配對</b><span>每對產 4 隻</span></div>${pairs(r)}<div class="mf-key"><b>下一代</b><span>${dot(1)}深 ${2*s.left} 隻</span><span>${dot(0)}淺 ${2*s.lleft} 隻</span></div>`;
+ feedback('存活 '+s.left+' 深、'+s.lleft+' 淺。依課本規則，每隻倖存者貢獻 2 隻同色子代，親代不留到下一年。');
+ if(continuous){setAction('暫停',pause)}else setAction('繁殖下一代 →',breed)
+ }else{
+ if(free)freeControls(r,n);
+ else $('bottom').innerHTML=`<p>在煤煙覆蓋的樹幹上點選 8 隻蛾，或讓模擬天敵優先捕捉最顯眼的蛾。</p>
+ <div class="mf-key"><span>捕食 8 隻</span>→<span>配成 4 對</span>→<span>子代 16 隻</span></div>`;
+ feedback(free&&d.shift&&n===7?'1855 年，樹幹轉淺。淺色蛾能重新出現嗎？':auto?'模擬天敵出擊中。可以隨時暫停，觀察兩色蛾的存活率。':free?'每代出擊前可換背景和天敵。選起始數量後按「另開一輪」重新開始。':'課本第 152～153 頁。每代都能親手捕食，或用「連播」觀察完整趨勢。');
+ if(auto)setAction('暫停',pause);
+ else{extra('自動捕食','one',()=>start(false));setAction('連播至第 '+(free?limit:4)+' 代',()=>start(true))}
+ }
+ if(!end&&continuous)extra(rate===1?'加速 ×2':'恢復原速','speed',()=>{rate=rate===1?2:1;$('speed').textContent=rate===1?'加速 ×2':'恢復原速'});
+ if(free&&!end)extra('回結論','back',()=>go(4));
+ $('notes').innerHTML=`<details ${end?'open':''}><summary>逐代紀錄與捕食規則</summary>${records(rows)}
+ <p>圖中年份上方的色條代表當代樹幹深淺。各色被捕率與存活率都以該色起始隻數為分母，無該色時顯示「—」。命中率＝捕獲數 ÷ 出擊次數。</p><p>本活動每代固定移除 8 隻，總數回到 16 隻。雙親同色，子代 4 隻同色。異色配對，子代各色 2 隻。這是課本的簡化模型，不代表實際遺傳比例或歷史普查。</p>
+ <p>手動由你決定捕食對象。自動「醒目者優先」先抓與樹幹反差大的蛾，每次命中。「機率捕食」每次隨機挑一隻，反差大時命中機率 85%，反差小時 25%。「隨機捕食」兩色均為 55%。機率是教學假設。</p>
+ ${rows.map((a,j)=>full(a)?`<div class="mf-past">${statTable(a,(1848+j)+' 年 · '+tone(a.bark)+'幹 · '+(a.byBot?modes[a.mode]+(a.byHand?'＋手動':''):'手動')+' · 命中 '+qty(a)+' / '+(qty(a)+a.miss))}</div>`:'').join('')}</details>`
+ }
+}
+function contrast(){
+ const [a,b]=d.trials.map(r=>stats(r).caught);
+ return '深蛾在淺幹被捕 '+a+' 隻，在深幹被捕 '+b+' 隻。'+(a>b?'這次結果符合背景反差的預測。':'這次未呈現預期差異。單次捕食受點選策略與偶然因素影響。')
+}
+function tally(){
+ const r=now(),n=qty(r),all=n+r.miss;
+ if(d.step===5&&all&&$('bark')){$('bark').disabled=$('mode').disabled=true}
+ const end=d.step>=3&&active().length===(d.step===5?limit:4)+1;
+ $('tally').innerHTML=end?`<b>本輪完成</b><span>深蛾 ${pct(r.n,16)}　淺蛾 ${pct(16-r.n,16)}</span>`:`<b>捕獲 ${n} / 8</b><span>出擊 ${all} 次　命中率 ${pct(n,all)}</span>`;
+ $('live').innerHTML=end?'<p>畫面顯示最後一代，尚未遭捕食。</p>':statTable(r);
+ if(full(r))$('tree').classList.add('assist');
+ if(d.step===1||d.step===2){
+ const slot=$(d.step===1?'a':'b');
+ if(slot){
+ const s=stats(r);slot.querySelectorAll('.mf-meter').forEach((bar,j)=>{
+ const val=pct(j?s.lleft:s.left,8);bar.querySelector('i[class^="mf-fill"]').style.width=val;bar.querySelector('b').textContent=val
+ })
+ }
+ }
+}
+function strike(index,bot,x,y){
+ const r=now();if(full(r)||r.caught.includes(index))return;
+ if(index<0){
+ r.miss++;
+ const miss=document.createElement('i');miss.className='mf-miss';miss.style.left=x+'%';miss.style.top=y+'%';miss.textContent='×';$('tree').append(miss);setTimeout(()=>miss.remove(),480)
+ }else{
+ const b=$('tree').querySelector('[data-bug="'+index+'"]');
+ b.disabled=true;b.classList.add('taken');r.caught.push(index)
+ }
+ if(bot)r.byBot=(r.byBot||0)+1;else r.byHand=(r.byHand||0)+1;
+ if(full(r)){
+ pairUp(r);auto=false;change();paint();
+ if(continuous)queue(breed,d.step===5?900:1450)
+ }else{change();tally()}
+}
+function queue(fn,ms){
+ clearTimeout(timer);
+ timer=setTimeout(()=>{if(!current()||ST.done||el('play').classList.contains('hidden')){stop();return}fn()},ms/rate)
+}
+function pause(){stop();paint()}
+function start(multi){continuous=multi;auto=true;paint();queue(hunt,170)}
+function hunt(){
+ if(!auto)return;
+ const r=now(),all=bugs(r),left=seq(16).filter(j=>!r.caught.includes(j));
+ const draw=a=>a[Math.floor(Math.random()*a.length)];
+ const exposed=left.filter(j=>all[j].k!==r.bark);
+ const j=draw(!r.mode&&exposed.length?exposed:left),v=all[j];
+ const p=r.mode===0?1:r.mode===1?(v.k===r.bark ? .25 : .85):.55;
+ strike(Math.random()<p?j:-1,true,v.x,v.y);
+ if(auto)queue(hunt,r.mode?160:235)
+}
+function breed(){
+ const rows=active(),r=last(rows),max=d.step===5?limit:4;
+ if(!full(r)||rows.length>max)return;
+ rows.push(makeRound(2*stats(r).left,d.step===5&&d.shift&&rows.length===7?0:r.bark,r.mode));
+ change();if(rows.length===max+1)stop();
+ if(continuous)auto=true;paint();if(auto)queue(hunt,d.step===5&&d.shift&&rows.length===8?2000:850)
+}
+function resetFree(n,bark,mode){stop();d.shift=false;d.free=[makeRound(n,bark,mode)];change();paint()}
+function freeControls(r,n){
+ const frozen=auto||qty(r)>0||r.miss>0;
+ $('bottom').innerHTML=`<div class="mf-settings"><label>樹幹<select id="mf-bark" ${frozen?'disabled':''}><option value="0">淺色</option><option value="1">深色</option></select></label>
+ <label>模擬天敵<select id="mf-mode" ${frozen?'disabled':''}>${modes.map((name,j)=>`<option value="${j}">${name}</option>`).join('')}</select></label>
+ <label>起始深蛾<select id="mf-num" ${auto?'disabled':''}>${seq(17).map(k=>`<option value="${k}">${k} 隻</option>`).join('')}</select></label>
+ <button id="mf-new" ${auto?'disabled':''}>另開一輪</button></div>
+ <p class="mf-sub">${d.shift?'模擬 1854 年後轉淺，1855 年起換樹幹。 ':''}${['先捕捉反差大的蛾，每次命中。','隨機瞄準，反差大命中 85%，反差小 25%。','隨機瞄準，不分蛾色，命中機率均為 55%。'][r.mode]} 機率為模擬設定。</p>`;
+ $('bark').value=r.bark;$('mode').value=r.mode;$('num').value=d.free[0].n;
+ $('bark').onchange=()=>{d.shift=false;r.bark=+$('bark').value;change();paint()};
+ $('mode').onchange=()=>{r.mode=+$('mode').value;change();paint()};
+ $('new').onclick=()=>resetFree(+$('num').value,r.bark,r.mode)
+}
+
+
+function conclusion(){
+ const rows=d.main,n=last(rows).n,answer=n>1?0:n<1?1:2;
+ $('left').innerHTML=`<div class="mf-top"><b>1848 → 1852 年</b><span>本次實驗 · 每代 16 隻</span></div>
+ <div class="mf-chartbox"><div class="mf-key"><b>各代隻數</b><span class="mf-line1">━ 深蛾</span><span class="mf-line0">┄ 淺蛾</span></div>${chart(rows)}${records(rows)}</div>
+ <div class="mf-note">${contrast()}</div>`;
+ const qs=[
+ ['你這一輪的深蛾數量，1852 年比 1848 年如何？',['增加','減少','不變']],
+ ['背景改變時，哪個機制能改變族群的體色比例？',['每隻蛾都會改色','兩色存活與繁殖機會不同','煤煙會指定突變方向']],
+ ['假設淺蛾已消失，1854 年後換淺色樹幹，結果如何？',['恢復 1 深 15 淺','深蛾變成淺蛾','仍然全是深蛾']],
+ ['若從 0 深 16 淺開始，在深色樹幹上繁殖到 1854 年呢？',['仍為 0 深 16 淺','兩色各半','全變成深蛾']]
+ ];
+ if(!d.done){
+ $('body').innerHTML='<h3>你的數據支持哪個解釋？</h3><p>沿用課本規則，沒有突變或外來個體加入。</p>'+qs.map(([q,items],j)=>`<div class="mf-quiz"><b>${j+1}. ${q}</b>${selectButtons('quiz',items,j)}</div>`).join('');
+ bindAnswers('quiz');feedback('第一題依實際數據判分。第三、四題是另外兩個假設。');
+ setAction('檢查結論',()=>evaluate('quiz',[answer,1,2,0],['E6','E1','E7','E8'],['比較表格第一年與最後一年的深蛾隻數。','追蹤哪些個體留下後代。','淺蛾已經消失，哪些親代還能留下淺色子代？','一開始就沒有深蛾。回想同色親代的配對規則。'],()=>{
+ d.done=answered=true;ST.passed[2]=true;ST.tries[2]=1+(ST.errors[2]||0);if(d.assisted)ST.revealed[2]=true
+ }))
+ }else{
+ $('body').innerHTML=`<h3>${d.assisted?'已參考解答':'✓ 實驗完成'} · 深蛾 1 → ${n} 隻</h3>
+ <p>你的族群中，深蛾由 6.25% 變為 ${pct(n,16)}。天敵影響哪些蛾能留下後代，改變的是族群內原有性狀的比例。個體不會為了躲避天敵而變色。</p>
+ <p>在這個模型中，淺蛾消失後，換淺色樹幹仍是全深蛾。從 0 深 16 淺開始，也只會留下淺蛾。</p>
+ <h3>換條件，驗證你的推論</h3>
+ <div class="mf-presets"><button id="mf-compare">8 深 8 淺 · 換背景看結果</button><button id="mf-lost">淺蛾已消失 · 改用淺幹</button><button id="mf-shift">重跑課本 · 1854 年後樹幹轉淺</button><button id="mf-zero">0 深 16 淺 · 留在深幹</button></div>`;
+ $('shift').onclick=()=>experiment(1,1,0,true);$('compare').onclick=()=>experiment(8,0,1);$('lost').onclick=()=>experiment(16,0,0);$('zero').onclick=()=>experiment(0,1,0);
+ feedback('自由實驗會另存一組數據，保留你的四代實驗成績。');
+ extra('自由實驗','free',()=>go(5));setAction('查看診斷卡',()=>finish())
+ }
+ $('notes').innerHTML=`<details><summary>比較兩輪捕食與逐代數據</summary>${d.trials.map(r=>statTable(r,tone(r.bark)+'幹 · 命中 '+qty(r)+' / '+(qty(r)+r.miss))).join('')}${rows.slice(0,-1).map((r,j)=>statTable(r,(1848+j)+' 年 · 命中 '+qty(r)+' / '+(qty(r)+r.miss))).join('')}</details>`
+}
+function experiment(n,k,m,shift=false){d.shift=shift;d.free=[makeRound(n,k,m)];go(5)}
+return {current,mount:mountWithImages,restore,saveWork,stop,check,summary,report,details};
+})();
+
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||typeof r!=='object'||Array.isArray(r))return null;const o={idx:Number.isInteger(r.idx)?Math.max(0,Math.min(STAGES.length-1,r.idx)):0,who:{n:'',c:'',s:''},t0:Number.isFinite(r.t0)?r.t0:0,done:r.done===true};for(const key of ['tries','errors','attempts','passed','revealed','drafts','skipped','firstPass','firstPassTries','firstTries','firstRevealed','firstReveal']){o[key]={};if(!r[key]||typeof r[key]!=='object'||Array.isArray(r[key]))continue;for(const [i,v] of Object.entries(r[key])){if(!/^\d+$/.test(i)||+i>=STAGES.length)continue;if(key==='drafts'){if(v&&typeof v==='object'&&!Array.isArray(v)){const d={};for(const k of ['place','fillv','matchv','gridv','tfv','mtxv','quizv','calcVals','calcRev','calcWrong','bRev','bWrong'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))d[k]={...v[k]};for(const k of ['pick','seqv','LOCK','fill'])if(Array.isArray(v[k]))d[k]=v[k].slice(0,200);for(const k of ['bStep','calcStep','hotStep'])if(Number.isInteger(v[k])&&v[k]>=0)d[k]=Math.min(v[k],Math.max(0,(STAGES[i].steps?.length||1)-1));for(const k of ['dragDone','dragRev'])d[k]=v[k]===true;o[key][i]=d;}}else if(['passed','revealed','skipped','firstRevealed','firstReveal'].includes(key)){if(v===true)o[key][i]=true;}else if(Number.isInteger(v)&&v>=0&&v<100000)o[key][i]=v;}}o.tags={};if(r.tags&&typeof r.tags==='object')for(const [k,v] of Object.entries(r.tags))if(TAGS[k]&&Number.isInteger(v)&&v>=0)o.tags[k]=v;return o;}catch{return null;}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||typeof r!=='object'||Array.isArray(r))return null;const o={idx:Number.isInteger(r.idx)?Math.max(0,Math.min(STAGES.length-1,r.idx)):0,who:{n:'',c:'',s:''},t0:Number.isFinite(r.t0)?r.t0:0,done:r.done===true};for(const key of ['tries','errors','attempts','passed','revealed','drafts','skipped','firstPass','firstPassTries','firstTries','firstRevealed','firstReveal']){o[key]={};if(!r[key]||typeof r[key]!=='object'||Array.isArray(r[key]))continue;for(const [i,v] of Object.entries(r[key])){if(!/^\d+$/.test(i)||+i>=STAGES.length)continue;if(STAGES[i].kind==='forest'&&r.drafts?.[i]?.forest?.v!==1)continue;if(key==='drafts'){if(STAGES[i].kind==='forest'){o.drafts[i]={forest:forest.restore(v.forest)};continue}if(v&&typeof v==='object'&&!Array.isArray(v)){const d={};for(const k of ['place','fillv','matchv','gridv','tfv','mtxv','quizv','calcVals','calcRev','calcWrong','bRev','bWrong'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))d[k]={...v[k]};for(const k of ['pick','seqv','LOCK','fill'])if(Array.isArray(v[k]))d[k]=v[k].slice(0,200);for(const k of ['bStep','calcStep','hotStep'])if(Number.isInteger(v[k])&&v[k]>=0)d[k]=Math.min(v[k],Math.max(0,(STAGES[i].steps?.length||1)-1));for(const k of ['dragDone','dragRev'])d[k]=v[k]===true;o[key][i]=d;}}else if(['passed','revealed','skipped','firstRevealed','firstReveal'].includes(key)){if(v===true)o[key][i]=true;}else if(Number.isInteger(v)&&v>=0&&v<100000)o[key][i]=v;}}o.tags={};if(r.tags&&typeof r.tags==='object')for(const [k,v] of Object.entries(r.tags))if(TAGS[k]&&Number.isInteger(v)&&v>=0)o.tags[k]=v; const h=o.drafts[2]?.forest;if(!h||!h.done){delete o.passed[2];delete o.revealed[2];if(!h&&r.passed?.[2])o.done=false}return o;}catch{return null;}}
 
 
 /* ── 進度軌 ── */
@@ -1618,11 +2171,12 @@ function statusAt(i){
   if(ST.revealed?.[i])return 'revealed';
   if(ST.passed?.[i])return 'complete';
   const d=ST.drafts?.[i];
-  if((ST.tries?.[i]||0)>0||d&&(Object.keys(d.place||{}).length||(d.pick||[]).length||(d.fill||[]).some(v=>v>=0)))return 'draft';
+  if(d?.forest?.started||(ST.tries?.[i]||0)>0||d&&(Object.keys(d.place||{}).length||(d.pick||[]).length||(d.fill||[]).some(v=>v>=0)))return 'draft';
   return 'pending';
 }
 function captureDraft(){
   if(!currentRendered)return;
+  if(forest.current()){forest.saveWork();return}
   ST.drafts=ST.drafts||{};
   const pre=STAGES[ST.idx].pre||{};const pl={};for(const k in place)if(!(k in pre))pl[k]=place[k];
   ST.drafts[ST.idx]={place:pl,pick:[...pick],fill:[...fillv]};
@@ -1751,7 +2305,7 @@ function show(i){
   if(!Number.isInteger(i)||i<0||i>=STAGES.length)return;
   captureDraft();
   if(ST.done){el('done').classList.add('hidden');el('play').classList.remove('hidden');el('bar').classList.remove('hidden');}
-  currentRendered=false;
+  forest.stop();currentRendered=false;
   ST.idx=i;ST.done=false;place={...(STAGES[i].pre||{})};sel=null;pick.clear();answered=false;fillv=(STAGES[i].blanks||[]).map(()=>-1);
   const s=STAGES[i];
   el('check-btn').classList.remove('hidden');el('next-btn').classList.add('hidden');el('skip-btn').classList.remove('hidden');
@@ -1759,8 +2313,9 @@ function show(i){
   el('prev-btn').disabled=i===0;
   el('skip-btn').textContent=i===STAGES.length-1?'跳過／看診斷卡':'跳過／下一題 →';
   el('stagecard').classList.remove('zoomed');el('board-zoom').textContent='放大操作圖';el('board-zoom').setAttribute('aria-pressed','false');
-  renderPanel(s);renderBoard(s);
+  el('check-btn').textContent='檢查答案';renderPanel(s);renderBoard(s);
   const d=ST.drafts?.[i];
+  if(s.kind==='forest'){forest.mount(d?.forest);currentRendered=true;forest.saveWork();drawTrack();window.scrollTo(0,0);return;}
   if(d){
     if(s.kind==='drag'){
       const validSlots=new Set(s.slots.map(x=>x.id)),validPieces=new Set(s.pieces.map(x=>x.id));
@@ -1839,7 +2394,7 @@ function finish(){
   const pending=STAGES.length-Object.keys(passed).filter(i=>passed[i]).length,w=ST.who||{};
   const rows=STAGES.map((s,i)=>{
     const st=statusAt(i),label={pending:'未作答',draft:'作答中',complete:'已完成',revealed:'看過答案'}[st];
-    return `<div class="row ${st}"><span class="i">${String(i+1).padStart(2,'0')}</span><span>${esc(s.t)}</span><span class="m">${label}${tr[i]?' · '+tr[i]+' 次':''}</span></div>`;
+    return `<div class="row ${st}"><span class="i">${String(i+1).padStart(2,'0')}</span><span>${esc(s.t)}</span><span class="m">${label}${s.kind==='forest'?' · '+forest.summary():tr[i]?' · '+tr[i]+' 次':''}</span></div>`;
   }).join('');
   const mk=Object.keys(ST.tags||{}).sort((a,b)=>ST.tags[b]-ST.tags[a]);
   const miss=mk.length?mk.map(k=>`<div class="mi"><b>${esc(TAGS[k][0])}　<span>觸發 ${ST.tags[k]} 次</span></b>${esc(TAGS[k][1])}<br><span>回頭看：${esc(TAGS[k][2])}</span></div>`).join('')
@@ -1852,7 +2407,7 @@ function finish(){
       <div class="stat"><div class="v" style="color:var(--no)">${hard}</div><div class="l">試了 3 次以上</div></div>
       <div class="stat"><div class="v" style="color:var(--g1)">${Object.keys(rv).length}</div><div class="l">看過答案</div></div>
       <div class="stat"><div class="v">${pending}</div><div class="l">未完成</div></div></div>
-    <h3 class="sec">逐關紀錄</h3><div class="rows">${rows}</div>
+    <h3 class="sec">逐關紀錄</h3><div class="rows">${rows}</div>${forest.details()}
     <h3 class="sec">需要回頭補的觀念</h3><div class="miss">${miss}</div>
     <div class="report-actions"><span class="barmsg">可截圖診斷卡交給老師。</span>
       <button class="btn ghost" id="relearn">回圖解教學</button>
@@ -1894,8 +2449,8 @@ el('reset-btn').onclick=()=>{if(answered)return;place={...(STAGES[ST.idx].pre||{
 el('prev-btn').onclick=()=>show(ST.idx-1);
 el('skip-btn').onclick=()=>ST.idx+1<STAGES.length?show(ST.idx+1):finish();
 el('next-btn').onclick=()=>ST.idx+1<STAGES.length?show(ST.idx+1):finish();
-el('finish-btn').onclick=finish;
-el('finish-top').onclick=finish;
+el('finish-btn').onclick=()=>finish();
+el('finish-top').onclick=()=>finish();
 el('board-zoom').onclick=()=>{const zoomed=el('stagecard').classList.toggle('zoomed');el('board-zoom').textContent=zoomed?'縮小操作圖':'放大操作圖';el('board-zoom').setAttribute('aria-pressed',String(zoomed));};
 el('q-jump').onchange=e=>show(+e.target.value);
 const B=el('board');
@@ -1985,7 +2540,7 @@ el('header-show').onclick=()=>editionShow(true);el('go-show').onclick=()=>editio
 el('learn-fullscreen').onclick=async()=>{const stage=el('learn-stage');if(document.fullscreenElement===stage||stage.classList.contains('presentation-fallback')){exitPresentation();return}try{await stage.requestFullscreen()}catch{stage.classList.add('presentation-fallback');el('learn-fullscreen').setAttribute('aria-pressed','true')}};el('fs-exit').onclick=exitPresentation;
 document.addEventListener('keydown',e=>{if(activeLightbox||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,[contenteditable],[role=tab],.read-lesson-pane'))return;const fallback=el('learn-stage').classList.contains('presentation-fallback');if(fallback&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();exitPresentation();return}if(fallback){if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(LI<LEARN.length-1)showLearn(LI+1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(LI>0)showLearn(LI-1)}}},true);
 el('learn-stage').addEventListener('contextmenu',e=>{if(el('learn-stage').classList.contains('presentation-fallback')){e.preventDefault();if(LI<LEARN.length-1)showLearn(LI+1)}});
-function downloadRecord(){editionDraft();const lines=[CHAPTER.name+'｜學習紀錄',new Date().toLocaleString('zh-TW'),`已瀏覽 ${prefs.visited.length} / ${LEARN.length} 張圖解（不代表精熟）`,'','【互動練習】'];STAGES.forEach((s,i)=>lines.push(`${i+1}. ${s.t}：${ST.revealed?.[i]?'看過答案':ST.passed?.[i]?'自行答對':'待完成'}；有效提交 ${ST.attempts?.[i]||0} 次，答錯 ${ST.errors?.[i]||0} 次`));lines.push('','【我的筆記】');LEARN.forEach((l,i)=>{if(prefs.notes[lessonIds[i]])lines.push(`${i+1}. ${l.t}`,prefs.notes[lessonIds[i]],'')});const u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=CHAPTER.name+'_學習紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};el('export-record').onclick=downloadRecord;
+function downloadRecord(){editionDraft();const lines=[CHAPTER.name+'｜學習紀錄',new Date().toLocaleString('zh-TW'),`已瀏覽 ${prefs.visited.length} / ${LEARN.length} 張圖解（不代表精熟）`,'','【互動練習】'];STAGES.forEach((s,i)=>lines.push(`${i+1}. ${s.t}：${ST.revealed?.[i]?'看過答案':ST.passed?.[i]?'自行答對':'待完成'}；有效提交 ${ST.attempts?.[i]||0} 次，答錯 ${ST.errors?.[i]||0} 次`));lines.push(...forest.report());lines.push('','【我的筆記】');LEARN.forEach((l,i)=>{if(prefs.notes[lessonIds[i]])lines.push(`${i+1}. ${l.t}`,prefs.notes[lessonIds[i]],'')});const u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=CHAPTER.name+'_學習紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};el('export-record').onclick=downloadRecord;
 const baseFinish=finish;finish=function(){baseFinish();el('intro').classList.add('hidden');el('learn').classList.add('hidden');el('topbar').classList.add('hidden');el('done').querySelector('.who')?.replaceChildren(document.createTextNode(new Date().toLocaleDateString('zh-TW')+' · 本機學習紀錄'));const acts=document.createElement('div');acts.className='report-actions';for(const [text,action] of [['匯出學習紀錄',downloadRecord],['列印／另存 PDF',()=>window.print()],['回到首頁',goHome]]){const b=document.createElement('button');b.className='btn ghost';b.textContent=text;b.onclick=action;acts.append(b)}el('done').prepend(acts);};
 const sizeObserver=new ResizeObserver(syncEditionSize);[document.querySelector('.site-head'),el('topbar'),el('bar')].forEach(n=>sizeObserver.observe(n));
 function syncEditionSize(){const r=document.documentElement;for(const [name,node] of [['--site-head-height',document.querySelector('.site-head')],['--quiz-top-height',el('topbar')],['--quiz-footer-height',el('bar')]])r.style.setProperty(name,Math.ceil(node.getBoundingClientRect().height)+'px');r.style.setProperty('--quiz-work-height',Math.max(200,innerHeight-document.querySelector('.site-head').offsetHeight-el('topbar').offsetHeight-el('bar').offsetHeight-20)+'px');}
@@ -2002,7 +2557,7 @@ function boardAccess(){B.querySelectorAll('.slotg').forEach(slot=>{slot.setAttri
 new MutationObserver(boardAccess).observe(B,{childList:true});boardAccess();
 // Count valid submissions independently of the original engine's historical tries encoding.
 function trackedSubmission(fn){return function(...args){const i=ST.idx,before={tries:ST.tries[i]||0,errors:ST.errors?.[i]||0,answered,drag:typeof dragDone!=='undefined'?dragDone:false,build:typeof bStep==='number'?bStep:0,calc:typeof calcStep==='number'?calcStep:0};const result=fn(...args);if((ST.tries[i]||0)!==before.tries||(ST.errors?.[i]||0)!==before.errors||answered!==before.answered||(typeof dragDone!=='undefined'?dragDone:false)!==before.drag||(typeof bStep==='number'?bStep:0)!==before.build||(typeof calcStep==='number'?calcStep:0)!==before.calc){ST.attempts=ST.attempts||{};ST.attempts[i]=(ST.attempts[i]||0)+1;save();}return result;}}
-const originalEditionCheck=check;check=function(){if(STAGES[ST.idx].kind==='build')return originalEditionCheck();return trackedSubmission(originalEditionCheck)();};el('check-btn').onclick=check;
+const originalEditionCheck=check;check=function(){if(forest.current())return forest.check();if(STAGES[ST.idx].kind==='build')return originalEditionCheck();return trackedSubmission(originalEditionCheck)();};el('check-btn').onclick=check;
 if(typeof checkBuild==='function')checkBuild=trackedSubmission(checkBuild);
 if(typeof checkCalcStep==='function')checkCalcStep=trackedSubmission(checkCalcStep);
 
@@ -2299,6 +2854,10 @@ new MutationObserver(queue).observe(document.getElementById('q-fb'),{childList:t
   // 5. 監聽題目渲染變化以重新綁定拖曳與回報進度
   function setupObservers() {
     ensurePlayActive();
+    const requested = Number(new URLSearchParams(location.search).get('q'));
+    if (CHAPTER_ID === '活動3-1' && Number.isInteger(requested) && requested > 0 && requested <= STAGES.length && ST.idx !== requested - 1) {
+      show(requested - 1);
+    }
     bindOrderDragDrop();
     reportProgress();
 

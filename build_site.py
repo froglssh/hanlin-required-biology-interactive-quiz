@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 建置「基礎生物 互動式題目 網頁」靜態網站：
-1. 從原始 16 個章節教學網頁萃取所有互動拖曳／排列題（kind: drag / build / order，共 70 題）。
+1. 從原始 16 個章節教學網頁萃取拖曳、排列與模擬實驗等互動題目。
 2. 不修改任何原始檔案，輸出至「基礎生物互動式題目網頁/chapters/<章節>.html」。
 3. 進行閱讀性與互動優化：字體放大下限、托盤縮放調整、圖片防裁切、圖片排序題增加拖曳支援、移除未使用的課堂簡報投影片圖資以加速載入。
 4. 產生統一入口頁 index.html，整合章節選單、總進度追蹤、字級與深色模式控制。
@@ -31,7 +31,7 @@ CHAPTERS = [
     ("活動2-1", "第二章 生殖與遺傳", "DNA萃取實驗室", "材料作用、步驟圖、試管分層、再純化"),
     ("3-1", "第三章 演化與生物多樣性", "演化觀念對決", "長頸鹿故事線、拉馬克與達爾文比較"),
     ("3-2", "第三章 演化與生物多樣性", "生命樹探險隊", "蝸牛檢索表、演化樹、演化證據、地質年代"),
-    ("活動3-1", "第三章 演化與生物多樣性", "天擇模擬場", "25 年樺尺蠖樣本、圍棋模擬角色對應"),
+    ("活動3-1", "第三章 演化與生物多樣性", "天擇模擬場", "樺尺蛾天擇實驗室、年代樣本與圍棋模擬"),
     ("活動3-2", "第三章 演化與生物多樣性", "病毒偵查站", "新冠病毒構造、病毒比較、生命現象"),
 ]
 
@@ -148,6 +148,13 @@ QUIZ_ONLY_CSS = """
   html.font-xlarge #play .minihead,
   html.font-xlarge #play .qsub { font-size: 18px !important; }
   html.font-xlarge #play .card { font-size: 19px !important; }
+  html.font-large #forest :is(p, button:not([data-bug]), .mf-stats, .mf-pred b, .mf-quiz b) { font-size: 16px; }
+  html.font-xlarge #forest :is(p, button:not([data-bug]), .mf-stats, .mf-pred b, .mf-quiz b) { font-size: 18px; }
+  #forest .mf-opts { flex-wrap: wrap; }
+  #forest .mf-opts button { min-width: 0; }
+  @media (max-width: 650px) {
+    #forest .mf-stats { font-size: 12px !important; }
+  }
 </style>
 """
 
@@ -301,6 +308,10 @@ def make_bridge_js(ch_id: str) -> str:
   // 5. 監聽題目渲染變化以重新綁定拖曳與回報進度
   function setupObservers() {{
     ensurePlayActive();
+    const requested = Number(new URLSearchParams(location.search).get('q'));
+    if (CHAPTER_ID === '活動3-1' && Number.isInteger(requested) && requested > 0 && requested <= STAGES.length && ST.idx !== requested - 1) {{
+      show(requested - 1);
+    }}
     bindOrderDragDrop();
     reportProgress();
 
@@ -473,7 +484,7 @@ def upgrade_fonts_and_scales(txt: str) -> tuple[str, dict]:
     return txt, stats
 
 
-ALLOWED_KINDS = ("drag", "build", "order", "bench", "scope", "hunt", "kiwi")
+ALLOWED_KINDS = ("drag", "build", "order", "bench", "scope", "hunt", "kiwi", "forest")
 
 
 def find_chapter_source(ch_id: str) -> str:
@@ -584,6 +595,19 @@ def build_chapter(ch_id: str) -> dict:
 
     old_to_new = compute_old_to_new_map(txt, ch_id)
 
+    # 活動 3-1 的實驗紀錄使用完整版題號。集合頁僅保留互動題，需同步轉換儲存及還原索引。
+    if ch_id == "活動3-1" and "const forest=(()=>{" in txt:
+        source_idx = 4
+        idx = old_to_new[source_idx]
+        assert idx == 2, "請核對天擇實驗室在集合頁的題號"
+        txt = re.sub(r"(\b(?:ST|r|o)\.(?:drafts|passed|revealed|tries|attempts|errors)(?:\?\.)?)\[4\]",
+                     lambda m: f"{m[1]}[{idx}]", txt)
+        txt = txt.replace("第 5 題", f"第 {idx+1} 題")
+        txt = txt.replace("setAction('前往第 6 題 →',()=>show(5))", "setAction('查看診斷卡',()=>finish())")
+        txt = txt.replace("el('next-btn').textContent='下一題 →';", "el('next-btn').textContent='查看診斷卡';")
+        assert "ST.drafts[2]={forest:d}" in txt and "o.drafts[2]?.forest" in txt
+        assert "前往第 6 題" not in txt
+
     # 1. 移除 3-2 未被題目引用的 ORIGINAL_SLIDES
     sl_pruned = 0
     if ch_id == "3-2":
@@ -600,7 +624,7 @@ def build_chapter(ch_id: str) -> dict:
 
     # 3. 在 const KEY= 前過濾 STAGES，保留所有互動題型
     filter_js = """
-const __PORTAL_KEEP_KINDS = new Set(['drag', 'build', 'order', 'bench', 'scope', 'hunt', 'kiwi']);
+const __PORTAL_KEEP_KINDS = new Set(__KINDS__);
 const __PORTAL_KEEP_IDX = [];
 STAGES.forEach((s, i) => {
   if (s && __PORTAL_KEEP_KINDS.has(s.kind)) {
@@ -609,6 +633,7 @@ STAGES.forEach((s, i) => {
 });
 STAGES.splice(0, STAGES.length, ...__PORTAL_KEEP_IDX.map(i => STAGES[i]));
 """
+    filter_js = filter_js.replace("__KINDS__", json.dumps(ALLOWED_KINDS))
     txt, st_cnt = re.subn(
         r"(const\s+KEY\s*=)",
         filter_js + r"\1",
@@ -661,17 +686,18 @@ def build_portal(chapter_stats: list):
         "2-1": 3, "2-2": 5, "2-3": 8, "2-4": 3,
         "3-1": 3, "3-2": 7,
         "活動1-1": 6, "活動1-2": 3, "活動1-3": 4,
-        "活動2-1": 5, "活動3-1": 2, "活動3-2": 3,
+        "活動2-1": 5, "活動3-1": 3, "活動3-2": 3,
     }
     for c in chapters_meta:
         c["total"] = expected_counts[c["id"]]
 
+    total_questions = sum(expected_counts.values())
     html = f"""<!doctype html>
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基礎生物｜互動式題目專區（全 74 題）</title>
+<title>基礎生物｜互動式題目專區（全 {total_questions} 題）</title>
 <style>
   :root {{
     --bg: #f4f2ea;
@@ -858,6 +884,15 @@ def build_portal(chapter_stats: list):
     }}
     .menu-btn {{ display: inline-flex; align-items: center; }}
     .cur-sub-hide {{ display: none; }}
+    .menu-btn {{ white-space: nowrap; flex-shrink: 0; }}
+  }}
+  @media (max-width: 660px) {{
+    .toolbar {{ height:auto; padding:6px 10px; gap:5px; flex-wrap:wrap; }}
+    .tb-left,.tb-right {{ width:100%; gap:5px; }}
+    .tb-right .tool-btn {{ padding:6px 3px; flex:auto; font-size:12px; }}
+    .cur-title {{ font-size:14px; }}
+    .cur-badge {{ margin-left:auto; }}
+    .main {{ height:100dvh; }}
   }}
 </style>
 </head>
@@ -870,7 +905,7 @@ def build_portal(chapter_stats: list):
       <div class="progress-wrap">
         <div class="progress-row">
           <span>總完成進度</span>
-          <span id="total-progress-text">0 / 74 題</span>
+          <span id="total-progress-text">0 / {total_questions} 題</span>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="total-progress-fill"></div></div>
       </div>
@@ -920,6 +955,12 @@ try {{
     if (saved.progress && typeof saved.progress === 'object') state.progress = saved.progress;
   }}
 }} catch (e) {{}}
+
+// 保留舊的完成紀錄，讓更新後的題數立即反映在側欄。
+for (const ch of CHAPTERS) {{
+  const p = state.progress[ch.id];
+  if (p && typeof p === 'object') p.total = ch.total;
+}}
 
 // 支援 URL ?ch=1-2 直接指定章節
 const urlCh = new URLSearchParams(location.search).get('ch');
@@ -1021,8 +1062,12 @@ function selectChapter(chId) {{
   document.getElementById('prev-ch').disabled = idx === 0;
   document.getElementById('next-ch').disabled = idx === CHAPTERS.length - 1;
 
-  frame.src = `chapters/${{encodeURIComponent(ch.id)}}.html`;
+  const requested = Number(new URLSearchParams(location.search).get('q'));
+  const direct = ch.id === '活動3-1' && urlCh === ch.id && Number.isInteger(requested) && requested >= 1 && requested <= ch.total;
+  const search = ch.id === '活動3-1' ? '?v=forest1' + (direct ? '&q=' + requested : '') : '';
+  frame.src = `chapters/${{encodeURIComponent(ch.id)}}.html${{search}}`;
   renderNav();
+  sideNav.querySelector('.ch-btn.active')?.scrollIntoView({{block:'nearest'}});
 }}
 
 frame.addEventListener('load', () => {{
